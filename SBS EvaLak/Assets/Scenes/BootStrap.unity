@@ -752,6 +752,8 @@ GameObject:
   - component: {fileID: 1252743145}
   - component: {fileID: 1252743144}
   - component: {fileID: 1252743148}
+  - component: {fileID: 1252743149}
+  - component: {fileID: 1252743150}
   m_Layer: 0
   m_Name: DDOL
   m_TagString: Untagged
@@ -814,7 +816,23 @@ MonoBehaviour:
   - LShield
   - RPersistentHeal
   - LPersistentHeal
-  deckList: []
+  deckList:
+  - CDamageCard-1-A
+  - CDamageCard-1-B
+  - CDamageCard-1-C
+  - CRepairCard-1-A
+  - CRepairCard-1-B
+  - CRepairCard-1-C
+  - CBuffMultCard-1-A
+  - CBuffMultCard-1-B
+  - CBuffMultCard-1-C
+  - CComboCard-1-A
+  - CComboCard-1-B
+  - CComboCard-1-C
+  - CComboCard-1-D
+  - CComboCard-1-E
+  - CComboCard-1-F
+  - CComboCard-1-G
   cardGameObjectList: []
   checkLockList: 
   unlockedDeckList:
@@ -882,6 +900,7 @@ MonoBehaviour:
   endless: 0
   battleCount: 3
   battleNum: 0
+  saveSlot: 1
 --- !u!114 &1252743145
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1108,6 +1127,110 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 63fe91ca377f3ed4ab84a7fc47a503e6, type: 3}
   - {fileID: 21300000, guid: 410aba33f3d7f9f469ffd48cb93e3a21, type: 3}
   - {fileID: 21300000, guid: ce9cea386c193ff4d9ba4fecfb84ce92, type: 3}
+  inventory: {fileID: 1252743144}
+--- !u!114 &1252743149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252743143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55d037b7b0e079a4d8731ee3a553c41f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveData
+  _InventoryData1:
+    DeckList: fulldeckList
+    actionCards: []
+    unlockedActionCards: []
+    MechList: mechDeckList
+    componentCards: []
+    unlockedComponentCards: []
+    scrap: 0
+    headCardSlot: 
+    armsCardSlot: 
+    legsCardSlot: 
+    headCardSlotValue: 0
+    armsCardSlotValue: 0
+    legsCardSlotValue: 0
+    endless: 0
+    battleNum: 0
+    saveslot: 0
+  _InventoryData2:
+    DeckList: fulldeckList
+    actionCards: []
+    unlockedActionCards: []
+    MechList: mechDeckList
+    componentCards: []
+    unlockedComponentCards: []
+    scrap: 0
+    headCardSlot: 
+    armsCardSlot: 
+    legsCardSlot: 
+    headCardSlotValue: 0
+    armsCardSlotValue: 0
+    legsCardSlotValue: 0
+    endless: 0
+    battleNum: 0
+    saveslot: 0
+  _InventoryData:
+    DeckList: fulldeckList
+    actionCards: []
+    unlockedActionCards:
+    - CDamageCard-1-A
+    - CDamageCard-1-B
+    - CDamageCard-1-C
+    - CRepairCard-1-A
+    - CRepairCard-1-B
+    - CRepairCard-1-C
+    - CBuffMultCard-1-A
+    - CBuffMultCard-1-B
+    - CBuffMultCard-1-C
+    - CComboCard-1-A
+    - CComboCard-1-B
+    - CComboCard-1-C
+    - CComboCard-1-D
+    - CComboCard-1-E
+    - CComboCard-1-F
+    - CComboCard-1-G
+    MechList: mechDeckList
+    componentCards: []
+    unlockedComponentCards: []
+    scrap: 0
+    headCardSlot: 
+    armsCardSlot: 
+    legsCardSlot: 
+    headCardSlotValue: 0
+    armsCardSlotValue: 0
+    legsCardSlotValue: 0
+    endless: 0
+    battleNum: 0
+    saveslot: 0
+  inventory: {fileID: 1252743144}
+  SaveSceneList:
+  - HangarLevel
+  - DeckBuildScene
+  - ShopScene
+  - MechUpgrade
+  - BattleSceneTest
+  - WinScene
+  - LoseScene
+  sceneName: 
+--- !u!114 &1252743150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252743143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 583b3e413d1e342419ee1a9171f6a292, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JsonLoader
+  filePath: 
+  saveslot: 0
   inventory: {fileID: 1252743144}
 --- !u!1 &1287399299
 GameObject:

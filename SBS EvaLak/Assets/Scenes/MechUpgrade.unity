@@ -1725,6 +1725,7 @@ MonoBehaviour:
   HeadCardSlotValue: 0
   ArmsCardSlotValue: 0
   LegsCardSlotValue: 0
+  isMoving: 0
 --- !u!4 &415031745
 Transform:
   m_ObjectHideFlags: 0
@@ -5356,12 +5357,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Return
-
-    Card'
+  m_text: Return Card
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 2be169cd917be2b4b96b65baf8e1c923, type: 2}
-  m_sharedMaterial: {fileID: -8945347174677395451, guid: 2be169cd917be2b4b96b65baf8e1c923, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
+  m_sharedMaterial: {fileID: -699112959996641730, guid: 241c6acceca8b844baad6cbcf60cefc7, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5385,13 +5384,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
