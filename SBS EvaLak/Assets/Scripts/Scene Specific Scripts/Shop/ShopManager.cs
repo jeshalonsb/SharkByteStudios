@@ -236,7 +236,7 @@ public class ShopManager : MonoBehaviour
             tempimage.color = tempcolor;
 
             //SET NAME
-            temp = tempTransform.GetChild(0).gameObject; //grab the child of card slot
+            temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
             cardNameText = temp.GetComponent<TextMeshProUGUI>();
             cardNameText.text = cardName;
         }
@@ -268,7 +268,7 @@ public class ShopManager : MonoBehaviour
             tempimage.color = tempcolor;
 
             //SET NAME
-            temp = tempTransform.GetChild(0).gameObject; //grab the child of card slot
+            temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
             cardNameText = temp.GetComponent<TextMeshProUGUI>();
             cardNameText.text = cardName;
         }

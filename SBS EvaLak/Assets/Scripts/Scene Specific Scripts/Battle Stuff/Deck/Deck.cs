@@ -169,24 +169,8 @@ public class Deck : MonoBehaviour
 
     private void CheckResetMult()
     {
-        //if (currentPlayedCard == null) { return; }
-
-        //if (currentPlayedCard.name.Contains("Combo")) //if combo card played
-        //{
-        //    return;
-        //}
-        //else if (lastPlayedCard == null && currentPlayedCard.name.Contains("BuffMult")) //if first card played is buffmult
-        //{
-        //    return;
-        //}
-        //else if (!lastPlayedCard.name.Contains("BuffMult") && lastPlayedCard != null) //if last card played is not mult
-        //{
-        //    mod.damageMult = mod.basedamageMult;
-        //}
-
         if (currentPlayedCard == null) { return; }
-
-        if (currentPlayedCard.name.Contains("Combo")) //if combo card played
+        else if (currentPlayedCard.name.Contains("Combo")) //if combo card played
         {
             return;
         }
@@ -194,10 +178,10 @@ public class Deck : MonoBehaviour
         {
             return;
         }
-        else if (!lastPlayedCard.name.Contains("BuffMult") && lastPlayedCard != null)
+        else if (lastPlayedCard != null && !lastPlayedCard.name.Contains("BuffMult"))
         {
             mod.damageMult = mod.basedamageMult;
         }
-
+        else { return; }
     }
 }

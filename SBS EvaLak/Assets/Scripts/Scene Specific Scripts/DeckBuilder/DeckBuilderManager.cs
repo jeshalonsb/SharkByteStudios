@@ -217,9 +217,19 @@ public class DeckBuilderManager : MonoBehaviour
             tempimage.color = tempcolor;
 
             //SET NAME
-            temp = tempTransform.GetChild(0).gameObject; //grab the child of card slot
+            temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
             cardNameText = temp.GetComponent<TextMeshProUGUI>();
             cardNameText.text = cardName;
+            if(cardName == "Card Name") 
+            {
+                temp = tempTransform.GetChild(0).gameObject;
+                temp.SetActive(false);
+            }
+            else 
+            {
+                temp = tempTransform.GetChild(0).gameObject;
+                temp.SetActive(true);
+            }
         }
 
         //Deck
@@ -247,9 +257,19 @@ public class DeckBuilderManager : MonoBehaviour
             tempimage.color = tempcolor;
 
             //SET NAME
-            temp = tempTransform.GetChild(0).gameObject; //grab the child of card slot
+            temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
             cardNameText = temp.GetComponent<TextMeshProUGUI>();
             cardNameText.text = cardName;
+            if (cardName == "Card Name")
+            {
+                temp = tempTransform.GetChild(0).gameObject;
+                temp.SetActive(false);
+            }
+            else
+            {
+                temp = tempTransform.GetChild(0).gameObject;
+                temp.SetActive(true);
+            }
         }
     }
 
@@ -452,7 +472,7 @@ public class DeckBuilderManager : MonoBehaviour
 
             foreach (GameObject cardObject in PhysicalInventory)
             {
-                cardTextChild = cardObject.transform.GetChild(0).gameObject;
+                cardTextChild = cardObject.transform.GetChild(1).gameObject;
                 cardTMP = cardTextChild.GetComponent<TextMeshProUGUI>();
                 if (cardTMP.text == card) { listIndex = PhysicalInventory.IndexOf(cardObject); Destroy(PhysicalInventory[listIndex]); PhysicalInventory.RemoveAt(listIndex); break; }
             }

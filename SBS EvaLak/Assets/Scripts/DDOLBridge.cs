@@ -45,7 +45,7 @@ public class DDOLBridge : MonoBehaviour
         { 
             myButton = myButtonGameObject.GetComponent<Button>();
             Transform tempTransform = myButtonGameObject.GetComponent<Transform>();
-            GameObject temp = tempTransform.GetChild(0).gameObject; //grab the child of card slot
+            GameObject temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
 
             cardTypeText = temp.GetComponent<TextMeshProUGUI>();
             cardType = cardTypeText.text;
@@ -84,7 +84,7 @@ public class DDOLBridge : MonoBehaviour
         {
             myButton = myButtonGameObject.GetComponent<Button>();
             Transform tempTransform = myButtonGameObject.GetComponent<Transform>();
-            GameObject temp = tempTransform.GetChild(0).gameObject; //grab the child of card slot
+            GameObject temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
 
             cardTypeText = temp.GetComponent<TextMeshProUGUI>();
             cardType = cardTypeText.text;
@@ -101,9 +101,9 @@ public class DDOLBridge : MonoBehaviour
 
         //if contains text that says its legendary or rare, send the legendary or repair cost
         int cost;
-        if(cardType.Contains("LDamage") || cardType.Contains("LRepair") || cardType.Contains("LBuff") || cardType.Contains("LCombo")) { cost = legendaryCost; }
-        else if (cardType.Contains("RDamage") || cardType.Contains("RRepair") || cardType.Contains("RBuff") || cardType.Contains("RCombo")) { cost = rareCost; }
-        else if (cardType.Contains("CDamage") || cardType.Contains("CRepair") || cardType.Contains("CBuff") || cardType.Contains("CCombo")) { cost = 1; }
+        if(cardType.Contains("LDamage") || cardType.Contains("LRepair") || cardType.Contains("LBuff") || cardType.Contains("LCombo") || cardType.Contains("LShield") || cardType.Contains("LFlamethrower") || cardType.Contains("LPersistent")) { cost = legendaryCost; }
+        else if (cardType.Contains("RDamage") || cardType.Contains("RRepair") || cardType.Contains("RBuff") || cardType.Contains("RCombo") || cardType.Contains("RShield") || cardType.Contains("RFlamethrower") || cardType.Contains("RPersistent")) { cost = rareCost; }
+        else if (cardType.Contains("CDamage") || cardType.Contains("CRepair") || cardType.Contains("CBuff") || cardType.Contains("CCombo") ) { cost = 1; }
         else { cost = 0; }
 
         if (inventory.totalScrap >= cost) { UpdateAndUnlock(cardType); inventory.RemoveScrap(cost); }
@@ -119,7 +119,7 @@ public class DDOLBridge : MonoBehaviour
         {
             myButton = myButtonGameObject.GetComponent<Button>();
             Transform tempTransform = myButtonGameObject.GetComponent<Transform>();
-            GameObject temp = tempTransform.GetChild(0).gameObject; //grab the child of card slot
+            GameObject temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
 
             cardTypeText = temp.GetComponent<TextMeshProUGUI>();
             cardType = cardTypeText.text;
@@ -135,8 +135,8 @@ public class DDOLBridge : MonoBehaviour
         }
 
         //if contains text that says its legendary or rare, send the legendary or repair cost
-        if (cardType.Contains("LDamage") || cardType.Contains("LRepair") || cardType.Contains("LBuff") || cardType.Contains("LCombo")) { UpdateAndUnlock(cardType); inventory.AddScrap(legendaryCost); }
-        if (cardType.Contains("RDamage") || cardType.Contains("RRepair") || cardType.Contains("RBuff") || cardType.Contains("RCombo")) { UpdateAndUnlock(cardType); inventory.AddScrap(rareCost); }
+        if (cardType.Contains("LDamage") || cardType.Contains("LRepair") || cardType.Contains("LBuff") || cardType.Contains("LCombo") || cardType.Contains("LShield") || cardType.Contains("LFlamethrower") || cardType.Contains("LPersistent")) { UpdateAndUnlock(cardType); inventory.AddScrap(legendaryCost); }
+        if (cardType.Contains("RDamage") || cardType.Contains("RRepair") || cardType.Contains("RBuff") || cardType.Contains("RCombo") || cardType.Contains("RShield") || cardType.Contains("RFlamethrower") || cardType.Contains("RPersistent")) { UpdateAndUnlock(cardType); inventory.AddScrap(rareCost); }
         if (cardType.Contains("CDamage") || cardType.Contains("CRepair") || cardType.Contains("CBuff") || cardType.Contains("CCombo")) { UpdateAndUnlock(cardType); inventory.AddScrap(1); }
     }
 
@@ -197,8 +197,8 @@ public class DDOLBridge : MonoBehaviour
         {
             index = inventory.fullDeckList.IndexOf(card); //get index of card
 
-            if (cardType.Contains("LDamage") || cardType.Contains("LRepair") || cardType.Contains("LBuff") || cardType.Contains("LCombo")) { scrapValue = legendaryCost; }
-            if (cardType.Contains("RDamage") || cardType.Contains("RRepair") || cardType.Contains("RBuff") || cardType.Contains("RCombo")) { scrapValue = rareCost; }
+            if (cardType.Contains("LDamage") || cardType.Contains("LRepair") || cardType.Contains("LBuff") || cardType.Contains("LCombo") || cardType.Contains("LShield") || cardType.Contains("LFlamethrower") || cardType.Contains("LPersistent")) { scrapValue = legendaryCost; }
+            if (cardType.Contains("RDamage") || cardType.Contains("RRepair") || cardType.Contains("RBuff") || cardType.Contains("RCombo") || cardType.Contains("RShield") || cardType.Contains("RFlamethrower") || cardType.Contains("RPersistent")) { scrapValue = rareCost; }
             if (cardType.Contains("CDamage") || cardType.Contains("CRepair") || cardType.Contains("CBuff") || cardType.Contains("CCombo")) { scrapValue = 1; }
             else { scrapValue = 0; }
             inventory.AddScrap(scrapValue);
