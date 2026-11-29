@@ -534,6 +534,18 @@ PrefabInstance:
       propertyPath: targetPlayer
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3214613971324687178, guid: 48f294791793a2448929695d2b12aceb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 3214613971324687178, guid: 48f294791793a2448929695d2b12aceb, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -1.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 3214613971324687178, guid: 48f294791793a2448929695d2b12aceb, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 2.52
+      objectReference: {fileID: 0}
     - target: {fileID: 4572069751285307949, guid: 48f294791793a2448929695d2b12aceb, type: 3}
       propertyPath: m_Name
       value: DamageCard-0-A (1)
@@ -1240,19 +1252,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 86c1eb9960e98ed4a89f1da071c54397, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 205.63
+      value: 7.02
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 86c1eb9960e98ed4a89f1da071c54397, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0
+      value: -2.06
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 86c1eb9960e98ed4a89f1da071c54397, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -139.33
+      value: 4.17535
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 86c1eb9960e98ed4a89f1da071c54397, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.018435786
+      value: -0.19294442
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 86c1eb9960e98ed4a89f1da071c54397, type: 3}
       propertyPath: m_LocalRotation.x
@@ -1260,7 +1272,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 86c1eb9960e98ed4a89f1da071c54397, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.99983007
+      value: 0.9812097
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 86c1eb9960e98ed4a89f1da071c54397, type: 3}
       propertyPath: m_LocalRotation.z
@@ -1272,7 +1284,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 86c1eb9960e98ed4a89f1da071c54397, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 177.887
+      value: 202.249
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 86c1eb9960e98ed4a89f1da071c54397, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -1281,6 +1293,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 86c1eb9960e98ed4a89f1da071c54397, type: 3}
       propertyPath: m_Name
       value: RobotEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 86c1eb9960e98ed4a89f1da071c54397, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 86c1eb9960e98ed4a89f1da071c54397, type: 3}
       propertyPath: m_TagString
@@ -1412,7 +1428,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardZone
   cardSpacing: 1.5
   moveSpeed: 10
-  isPile: 0
+  isPile: 1
   reorderable: 0
   enemyZone: 1
   inventory: {fileID: 0}
@@ -1428,7 +1444,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 973a93df40d5db34cb89bdc2422a29a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
-  enemyMaxHealth: 750
+  enemyMaxHealth: 500
   enemyHP: {fileID: 0}
 --- !u!1001 &5571639951039276214
 PrefabInstance:
@@ -1468,7 +1484,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5607386091229915539, guid: 48f294791793a2448929695d2b12aceb, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.36073
+      value: 1.471
       objectReference: {fileID: 0}
     - target: {fileID: 5607386091229915539, guid: 48f294791793a2448929695d2b12aceb, type: 3}
       propertyPath: m_LocalPosition.z

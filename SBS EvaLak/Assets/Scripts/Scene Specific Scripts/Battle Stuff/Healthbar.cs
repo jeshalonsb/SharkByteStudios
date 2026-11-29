@@ -21,6 +21,7 @@ public class Healthbar : MonoBehaviour
 
     private Inventory inventory;
     private GameObject DDOL;
+    private EnemyStats enemyStats;
     [SerializeField] private string HeadSlot;
     [SerializeField] private string ArmsSlot;
     [SerializeField] private string LegsSlot;
@@ -31,7 +32,7 @@ public class Healthbar : MonoBehaviour
     void Start()
     {
         if (DDOL == null) { DDOL = GameObject.Find("DDOL"); inventory = DDOL.GetComponent<Inventory>(); }
-        if (inventory != null) 
+        if (inventory != null)
         {
             HeadSlot = inventory.HeadCardSlot;
             ArmsSlot = inventory.ArmsCardSlot;
@@ -41,9 +42,12 @@ public class Healthbar : MonoBehaviour
             ArmsValue = inventory.ArmsCardSlotValue;
             LegsValue = inventory.LegsCardSlotValue;
         }
-
-        Debug.Log(maxHealth);
         if (isPlayer) { CheckMech(); }
+        else
+        {
+            if (enemyStats == null) { enemyStats = GameObject.FindWithTag("EnemyPrefab").GetComponent<EnemyStats>(); }
+            maxHealth = Mathf.RoundToInt(enemyStats.enemyMaxHealth);
+        }
 
         health = maxHealth;
         lastHealth = health;
@@ -95,21 +99,21 @@ public class Healthbar : MonoBehaviour
     void CheckMech()
     {
         float addHealth;
-        if(HeadSlot == "health") 
+        if (HeadSlot == "health")
         {
             addHealth = IntPercentage(HeadValue); //convert to percentage 
             addHealth = maxHealth * addHealth; //calc new health
             maxHealth = Mathf.RoundToInt(addHealth); //new max health is rounded to int
         }
 
-        if(ArmsSlot == "health")
+        if (ArmsSlot == "health")
         {
             addHealth = IntPercentage(ArmsValue); //convert to percentage 
             addHealth = maxHealth * addHealth; //calc new health
             maxHealth = Mathf.RoundToInt(addHealth); //new max health is rounded to int
         }
 
-        if(LegsSlot == "health")
+        if (LegsSlot == "health")
         {
             addHealth = IntPercentage(LegsValue); //convert to percentage 
             addHealth = maxHealth * addHealth; //calc new health

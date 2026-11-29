@@ -981,31 +981,31 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: b3c5bf8cdb1da0649967260e622692c6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.1
+      value: -0.5112921
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b3c5bf8cdb1da0649967260e622692c6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.09
+      value: -2.15
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b3c5bf8cdb1da0649967260e622692c6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 9.2041445
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b3c5bf8cdb1da0649967260e622692c6, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: -0.20484018
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b3c5bf8cdb1da0649967260e622692c6, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b3c5bf8cdb1da0649967260e622692c6, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0.97879547
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b3c5bf8cdb1da0649967260e622692c6, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b3c5bf8cdb1da0649967260e622692c6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1013,7 +1013,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b3c5bf8cdb1da0649967260e622692c6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 180
+      value: 203.64
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: b3c5bf8cdb1da0649967260e622692c6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -1022,6 +1022,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: b3c5bf8cdb1da0649967260e622692c6, type: 3}
       propertyPath: m_Name
       value: corruptedrobot_Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b3c5bf8cdb1da0649967260e622692c6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: b3c5bf8cdb1da0649967260e622692c6, type: 3}
       propertyPath: m_TagString
@@ -1168,7 +1172,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 973a93df40d5db34cb89bdc2422a29a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
-  enemyMaxHealth: 750
+  enemyMaxHealth: 500
   enemyHP: {fileID: 0}
 --- !u!95 &714677095907272286
 Animator:
