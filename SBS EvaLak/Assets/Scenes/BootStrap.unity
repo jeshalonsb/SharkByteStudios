@@ -864,7 +864,7 @@ MonoBehaviour:
   cardEffectValueList: 0100000001000000010000000500000005000000050000000a0000000a0000000a000000
   cardScene: 0
   sceneName: 
-  deckSize: 25
+  deckSize: 16
   totalScrap: 0
   HeadCardSlot: 
   ArmsCardSlot: 
