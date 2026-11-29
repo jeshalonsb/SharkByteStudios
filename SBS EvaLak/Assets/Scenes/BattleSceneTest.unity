@@ -1399,7 +1399,7 @@ MonoBehaviour:
   statusPrefab: {fileID: 8815460119595743552, guid: 4dfaf3c4568818749a5d4e5b36edcdf3, type: 3}
   healPerTurnValue: 50
   turns: 3
-  targetPlayer: 0
+  targetPlayer: 1
 --- !u!1 &294115942
 GameObject:
   m_ObjectHideFlags: 0
@@ -18538,7 +18538,7 @@ MonoBehaviour:
   statusPrefab: {fileID: 8815460119595743552, guid: 4dfaf3c4568818749a5d4e5b36edcdf3, type: 3}
   healPerTurnValue: 75
   turns: 3
-  targetPlayer: 0
+  targetPlayer: 1
 --- !u!1 &1386547826
 GameObject:
   m_ObjectHideFlags: 0
