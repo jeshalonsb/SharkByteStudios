@@ -5,6 +5,7 @@ public class StatusEffectUIManager : MonoBehaviour
 {
     public static StatusEffectUIManager Instance { get; private set; }
 
+    [SerializeField] private Canvas canvas; // Icons are spawned as children of this canvas
     [SerializeField] private Transform playerOrigin;
     [SerializeField] private Transform enemyOrigin;
     [SerializeField] private float spacing = 1f; // Each icon sits this far below the previous one
@@ -29,7 +30,7 @@ public class StatusEffectUIManager : MonoBehaviour
 
         // New icons spawn directly in their slot at the bottom of the stack
         Vector3 position = SlotPosition(origin, list.Count);
-        StatusEffectUI icon = Instantiate(effect.UIPrefab, position, Quaternion.identity);
+        StatusEffectUI icon = Instantiate(effect.UIPrefab, position, Quaternion.identity, canvas.transform);
         icon.Init(effect, position);
 
         list.Add(icon);

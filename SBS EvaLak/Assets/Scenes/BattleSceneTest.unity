@@ -23721,6 +23721,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 941a01ee32339d748b52ce68a99758bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusEffectUIManager
+  canvas: {fileID: 1019724744}
   playerOrigin: {fileID: 1005077816}
   enemyOrigin: {fileID: 996561455}
   spacing: 1

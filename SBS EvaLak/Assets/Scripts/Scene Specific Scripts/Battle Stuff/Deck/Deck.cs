@@ -81,17 +81,18 @@ public class Deck : MonoBehaviour
 
     private IEnumerator PlayRoutine()
     {
+        // Selected cards move to the play area, keeping their left to right order
+        List<Card> playedCards = hand.GetSelected();
+        if (playedCards.Count == 0) yield break; // Nothing selected, don't lock Play
+
         mod.combo = 0;
         isPlaying = true;
+
         if (enemyManager == null)
         {
             Debug.Log("NotFound");
             enemyManager = FindAnyObjectByType<EnemyManager>();
         }
-
-        // Selected cards move to the play area, keeping their left to right order
-        List<Card> playedCards = hand.GetSelected();
-        if (playedCards.Count == 0) yield break;
 
         List<Card> copyPlayedCards = new List<Card>(playedCards);
         int tmp = GetTotalAttacks(copyPlayedCards);
@@ -116,19 +117,34 @@ public class Deck : MonoBehaviour
             graveyard.Add(card);
             yield return new WaitForSeconds(cardPlayInterval);
         }
-        enemyManager.AttackRoutine(); // Actually do the enemy attack turn after the player turn
+
+        yield return TickStatusEffects(); // Status effects trigger one by one after all cards are played
+
+        yield return enemyManager.Attack(); // Wait for the enemy turn to finish (only if it is an IEnumerator)
 
         RefillHand();
 
         numDiscards = 0;
 
-        isPlaying = false;
-
         mod.EndHand(); // tell mod script that the hand has stopped playing
 
         lastPlayedCard = null;
+        currentPlayedCard = null;
 
         enemyManager.ResetAnimationSpeed();
+
+        isPlaying = false; // Last, so Play can't start again mid-cleanup
+    }
+
+    private IEnumerator TickStatusEffects()
+    {
+        foreach (StatusEffect effect in StatusEffect.GetAll())
+        {
+            if (effect == null) continue; // Destroyed since the list was copied
+
+            effect.Tick();
+            yield return new WaitForSeconds(cardPlayInterval);
+        }
     }
 
     // Draw cards until the hand size is reached

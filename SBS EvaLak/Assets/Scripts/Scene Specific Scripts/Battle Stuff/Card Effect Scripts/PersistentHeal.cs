@@ -11,7 +11,8 @@ public class PersistentHeal : CardEffect
     {
         PlayModifiers mod = GameObject.FindWithTag("Modifiers").GetComponent<PlayModifiers>();
 
-        string targetTag = targetPlayer ? "Enemy" : "Player";
+        // Target Player on heals the player, off heals the enemy
+        string targetTag = targetPlayer ? "Player" : "Enemy";
         Healthbar target = GameObject.FindWithTag(targetTag).GetComponent<Healthbar>();
 
         PersistentHealStatus status = Instantiate(statusPrefab);

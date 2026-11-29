@@ -63,8 +63,13 @@ public class EnemyManager : MonoBehaviour
 
     public IEnumerator Attack()
     {
-        if (enemyHealth > 0) { AttackRoutine(); }
-        yield return new WaitForSeconds(0.2f);
+        if (enemyHP.health > 0)
+        {
+            AttackRoutine();
+
+            // PlayCards waits playDelay before each card plays, so wait that long plus a small buffer
+            yield return new WaitForSeconds(playDelay + 0.2f);
+        }
     }
 
     public void AttackRoutine()
