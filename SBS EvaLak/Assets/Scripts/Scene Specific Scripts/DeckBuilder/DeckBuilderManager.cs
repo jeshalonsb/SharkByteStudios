@@ -472,7 +472,7 @@ public class DeckBuilderManager : MonoBehaviour
 
             foreach (GameObject cardObject in PhysicalInventory)
             {
-                cardTextChild = cardObject.transform.GetChild(1).gameObject;
+                cardTextChild = cardObject.transform.GetChild(0).gameObject;
                 cardTMP = cardTextChild.GetComponent<TextMeshProUGUI>();
                 if (cardTMP.text == card) { listIndex = PhysicalInventory.IndexOf(cardObject); Destroy(PhysicalInventory[listIndex]); PhysicalInventory.RemoveAt(listIndex); break; }
             }
