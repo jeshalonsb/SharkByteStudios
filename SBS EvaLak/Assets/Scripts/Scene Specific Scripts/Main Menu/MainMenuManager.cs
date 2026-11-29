@@ -1,5 +1,6 @@
-using NUnit.Framework;
 using System.Collections;
+using System.IO;
+using NUnit.Framework;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEditor.Overlays;
@@ -42,10 +43,10 @@ public class MainMenuManager : MonoBehaviour
         }
 
         loadingPanel.SetActive(false);
-        
+
         audio = GetComponent<AudioSource>();
 
-        if (audio != null && musicMixerGroup != null )
+        if (audio != null && musicMixerGroup != null)
         {
             audio.outputAudioMixerGroup = musicMixerGroup;
         }
@@ -72,13 +73,27 @@ public class MainMenuManager : MonoBehaviour
 
         if (slot == 1)
         {
-            jsonLoader.DeleteData(saveData._InventoryData1, saveData._InventoryData);
+            //jsonLoader.DeleteData(saveData._InventoryData1, saveData._InventoryData);
+            string filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json");
+
+            if (File.Exists(filePath))
+            {
+                File.Delete(filePath);
+            }
+            else { Debug.Log("No file found to delete"); }
             UpdateSaveSlotUI(SaveSlot1, saveData._InventoryData1);
             UpdateSaveSlotUI(LoadSlot1, saveData._InventoryData1);
         }
         if (slot == 2)
         {
-            jsonLoader.DeleteData(saveData._InventoryData2, saveData._InventoryData);
+            //jsonLoader.DeleteData(saveData._InventoryData2, saveData._InventoryData);
+            string filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json");
+
+            if (File.Exists(filePath))
+            {
+                File.Delete(filePath);
+            }
+            else { Debug.Log("No file found to delete"); }
             UpdateSaveSlotUI(SaveSlot2, saveData._InventoryData2);
             UpdateSaveSlotUI(LoadSlot2, saveData._InventoryData2);
         }
@@ -91,8 +106,8 @@ public class MainMenuManager : MonoBehaviour
         GameObject temp = saveslot.transform.GetChild(0).gameObject;
         TextMeshProUGUI tmp = temp.GetComponent<TextMeshProUGUI>();
         string text;
-        if(data.endless) { text = "Endless"; }
-        else if(!data.endless && data.unlockedActionCards.Count < 16) { text = "No Save Data"; }
+        if (data.endless) { text = "Endless"; }
+        else if (!data.endless && data.unlockedActionCards.Count < 16) { text = "No Save Data"; }
         else { text = "Standard"; }
         tmp.text = text;
 
@@ -136,7 +151,7 @@ public class MainMenuManager : MonoBehaviour
         else { data = saveData._InventoryData; save = SaveSlot1; load = LoadSlot1; }
 
         if (GameMode == "Endless") { data.endless = true; inventory.endless = true; }
-        if(GameMode == "Standard") { data.endless = false; inventory.endless = false; }
+        if (GameMode == "Standard") { data.endless = false; inventory.endless = false; }
 
         UpdateSaveSlotUI(save, data); UpdateSaveSlotUI(load, data);
         PlayGame(saveslot);
@@ -144,7 +159,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void Back()
     {
-        deleteSaveMenu.SetActive(false);  
+        deleteSaveMenu.SetActive(false);
         gameModeMenu.SetActive(false);
         loadSaveMenu.SetActive(false);
         sideMenu.SetActive(false);
@@ -152,7 +167,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void PlayGame(int slot)
     {
-        if (!isStarting && target != null && playerCamera != null )
+        if (!isStarting && target != null && playerCamera != null)
         {
             JsonLoader jsonLoader = GameObject.Find("DDOL").GetComponent<JsonLoader>();
 
@@ -165,7 +180,7 @@ public class MainMenuManager : MonoBehaviour
 
             if (text == "No Save Data") //if there is no save data, initialize it by deleting it
             {
-                DeleteSave(slot);
+                //DeleteSave(slot);
                 saveslot = slot;
                 OpenGameModeMenu();
             }
@@ -183,7 +198,7 @@ public class MainMenuManager : MonoBehaviour
         Vector3 startPosition = camTransform.position;
         Quaternion startRotation = camTransform.rotation;
 
-        Vector3 targetPosition = target.position - (target.forward  * 2f);
+        Vector3 targetPosition = target.position - (target.forward * 2f);
         Quaternion targetRotation = Quaternion.LookRotation(target.position - targetPosition);
 
         float elapsedTime = 0f;
@@ -205,7 +220,7 @@ public class MainMenuManager : MonoBehaviour
 
         camTransform.position = targetPosition;
         camTransform.rotation = targetRotation;
-        
+
 
         SceneManager.LoadScene("HangarLevel");
     }

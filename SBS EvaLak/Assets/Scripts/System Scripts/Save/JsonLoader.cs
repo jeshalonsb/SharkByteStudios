@@ -14,8 +14,8 @@ public class JsonLoader : MonoBehaviour
 
     public void LoadData()
     {
-        if (saveslot == 1) { Path.Combine(Application.persistentDataPath, "InventoryData1.json"); }
-        if (saveslot == 2) { Path.Combine(Application.persistentDataPath, "InventoryData2.json"); }
+        if (saveslot == 1) { filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json"); }
+        if (saveslot == 2) { filePath = Path.Combine(Application.persistentDataPath, "InventoryData2.json"); }
 
         if (File.Exists(filePath))
         {
