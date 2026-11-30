@@ -136,7 +136,6 @@ public class EndlessDeckManager : MonoBehaviour
         if (modeButton == null) { modeButton = GameObject.Find("OpenDeck"); }
         if (deckInformation == null) { deckInformation = GameObject.Find("DeckInfo"); }
 
-        LoadInventorytoUI();
         UpdateCardUI();
 
     }
@@ -146,14 +145,6 @@ public class EndlessDeckManager : MonoBehaviour
         deckList = inventory.deckList;
         unlockedDeckList = inventory.unlockedDeckList;
         checkLockList = inventory.checkLockList;
-    }
-
-    public void LoadInventorytoUI() //for when you return to scene and already have stuff in inventory
-    {
-        foreach (string cardName in deckList)
-        {
-            AddCardToDeckUI(cardName, deckArea);
-        }
     }
 
     public void UpdateCardUI()
