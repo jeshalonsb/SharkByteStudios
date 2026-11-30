@@ -176,6 +176,7 @@ public class MainMenuManager : MonoBehaviour
         deleteSaveMenu.SetActive(false);
 
         //PlayGame(saveslot);
+        sideMenu.SetActive(false);
         StartCoroutine(ZoomAndSwitchScene());
     }
 
