@@ -68,6 +68,13 @@ public class DeckManager : MonoBehaviour
         energyText.text = totalEnergy + "/" + energyCapacity;
     }
 
+    public void KillEnemy()
+    {
+        GameObject enemyHealth = GameObject.Find("EnemyHealthbar");
+        Healthbar healthbar = enemyHealth.GetComponent<Healthbar>();
+        healthbar.health = 0;
+    }
+
     // Whether selecting this card keeps the total energy of the selected cards within the energy capacity
     public bool CanSelect(Card card)
     {

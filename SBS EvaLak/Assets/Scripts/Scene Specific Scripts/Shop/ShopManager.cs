@@ -46,7 +46,7 @@ public class ShopManager : MonoBehaviour
     [SerializeField] private bool finishedTyping2 = false;
     [SerializeField] private GameObject loadingText;
     [SerializeField] private TypeText typetext2;
-    bool loadingScreen = false; 
+    bool loadingScreen = false;
 
     [Header("On Screen")]
     [SerializeField] private GameObject quitButton;
@@ -77,13 +77,13 @@ public class ShopManager : MonoBehaviour
     [Header("Scrap Screen")]
     [SerializeField] private bool ScrapActive = false; //if load screen
     [SerializeField] private GameObject scrapScreen;
-    
+
     [SerializeField] private List<GameObject> ScrapSlots;
     [SerializeField] private GameObject GridParentScrap;
-    
+
     public int duplicatesText;
     [SerializeField] private TextMeshProUGUI dText;
-    
+
     public void Awake()
     {
         audio = GetComponent<AudioSource>();
@@ -112,6 +112,15 @@ public class ShopManager : MonoBehaviour
         UpdateCardData();
         DisplayCards();
         ScrollCards();
+
+        if (inventory.debug)
+        {
+            debugButton.SetActive(true);
+        }
+        else
+        {
+            debugButton.SetActive(false);
+        }
     }
 
 
@@ -347,7 +356,7 @@ public class ShopManager : MonoBehaviour
 
         scrapScreen.SetActive(ScrapActive);
         shopScreen.SetActive(ShopActive);
-        if (ScrapActive || ShopActive) { debugButton.SetActive(DebugOn); }
+        //if (ScrapActive || ShopActive) { debugButton.SetActive(DebugOn); }
     }
 
     public IEnumerator Wait(float delay)
@@ -358,8 +367,8 @@ public class ShopManager : MonoBehaviour
 
     public void ScrollCards()
     {
-        if (ShopActive) 
-        { 
+        if (ShopActive)
+        {
             if (swipeY == 1 && (page <= lockedCards.Count)) //if swipe down and the page number is not more than possible cards
             {
                 page = page + ShopSlots.Count;
@@ -375,7 +384,7 @@ public class ShopManager : MonoBehaviour
             }
         }
 
-        if(ScrapActive)
+        if (ScrapActive)
         {
             if (swipeY == 1 && (page <= duplicateCards.Count)) //if swipe down and the page number is not more than possible cards
             {
@@ -395,12 +404,12 @@ public class ShopManager : MonoBehaviour
 
     public void UpdateTextUI()
     {
-        if(svText != null)
+        if (svText != null)
         {
             svText.text = $"Total Scrap: {totalScrap}";
         }
 
-        if(dText != null)
+        if (dText != null)
         {
             dText.text = $"Duplicate Cards: {duplicatesText}";
         }
@@ -414,7 +423,7 @@ public class ShopManager : MonoBehaviour
         TextMeshProUGUI modeText;
         GameObject modeTextChild;
         string mode;
-        if(ShopActive) { mode = "Shop"; }
+        if (ShopActive) { mode = "Shop"; }
         else if (ScrapActive) { mode = "Sell"; }
         else { mode = "Error"; }
 
