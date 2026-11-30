@@ -26,6 +26,7 @@ public class DeckManager : MonoBehaviour
     [SerializeField] private int HeadValue;
     [SerializeField] private int ArmsValue;
     [SerializeField] private int LegsValue;
+    [SerializeField] private GameObject KillDebugButton;
 
     void Awake()
     {
@@ -58,12 +59,13 @@ public class DeckManager : MonoBehaviour
         }
         if (Keyboard.current.jKey.wasPressedThisFrame) //debug to KILL THE ENEMY IM TIRED OF FIGHTING THIS IN PLAYTEST
         {
-            GameObject enemyHealth = GameObject.Find("EnemyHealthbar");
-            Healthbar healthbar = enemyHealth.GetComponent<Healthbar>();
-            healthbar.health = 0;
+            KillEnemy();
         }
 
-        int totalEnergy = SelectedEnergy();
+        if(inventory.debug) { KillDebugButton.SetActive(true); }
+        else { KillDebugButton.SetActive(false); }
+
+            int totalEnergy = SelectedEnergy();
         energyBar.fillAmount = (float)totalEnergy / (float)energyCapacity;
         energyText.text = totalEnergy + "/" + energyCapacity;
     }
