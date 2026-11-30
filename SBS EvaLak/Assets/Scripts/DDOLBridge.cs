@@ -27,6 +27,7 @@ public class DDOLBridge : MonoBehaviour
 
     [SerializeField] DeckBuilderManager deckBuilderManager;
     [SerializeField] ShopManager shopManager;
+    private bool debug = false;
 
 
     void Start()
@@ -41,15 +42,15 @@ public class DDOLBridge : MonoBehaviour
 
         myButtonGameObject = EventSystem.current.currentSelectedGameObject;
         if (myButtonGameObject == null) { Debug.Log("Unable to find GameObject."); }
-        else 
-        { 
+        else
+        {
             myButton = myButtonGameObject.GetComponent<Button>();
             Transform tempTransform = myButtonGameObject.GetComponent<Transform>();
             GameObject temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
 
             cardTypeText = temp.GetComponent<TextMeshProUGUI>();
             cardType = cardTypeText.text;
-            Debug.Log("Selected " + cardType); 
+            Debug.Log("Selected " + cardType);
         }
 
         if (cardType == "") { Debug.Log("No card type found!"); }
@@ -68,7 +69,7 @@ public class DDOLBridge : MonoBehaviour
         }
         else
         {
-            if(inventory.deckList.Contains(cardType)) { deckBuilderManager.RemoveCardFromDeckUI(cardType, myButtonGameObject); }
+            if (inventory.deckList.Contains(cardType)) { deckBuilderManager.RemoveCardFromDeckUI(cardType, myButtonGameObject); }
             inventory.RemoveCardByType(cardType);
             return;
         }
@@ -78,9 +79,9 @@ public class DDOLBridge : MonoBehaviour
     {
         //inventory = DDOL.GetComponent<Inventory>();
 
-        myButtonGameObject = EventSystem.current.currentSelectedGameObject; 
+        myButtonGameObject = EventSystem.current.currentSelectedGameObject;
         if (myButtonGameObject == null) { Debug.Log("Unable to find GameObject."); }
-        else 
+        else
         {
             myButton = myButtonGameObject.GetComponent<Button>();
             Transform tempTransform = myButtonGameObject.GetComponent<Transform>();
@@ -101,9 +102,9 @@ public class DDOLBridge : MonoBehaviour
 
         //if contains text that says its legendary or rare, send the legendary or repair cost
         int cost;
-        if(cardType.Contains("LDamage") || cardType.Contains("LRepair") || cardType.Contains("LBuff") || cardType.Contains("LCombo") || cardType.Contains("LShield") || cardType.Contains("LFlamethrower") || cardType.Contains("LPersistent")) { cost = legendaryCost; }
+        if (cardType.Contains("LDamage") || cardType.Contains("LRepair") || cardType.Contains("LBuff") || cardType.Contains("LCombo") || cardType.Contains("LShield") || cardType.Contains("LFlamethrower") || cardType.Contains("LPersistent")) { cost = legendaryCost; }
         else if (cardType.Contains("RDamage") || cardType.Contains("RRepair") || cardType.Contains("RBuff") || cardType.Contains("RCombo") || cardType.Contains("RShield") || cardType.Contains("RFlamethrower") || cardType.Contains("RPersistent")) { cost = rareCost; }
-        else if (cardType.Contains("CDamage") || cardType.Contains("CRepair") || cardType.Contains("CBuff") || cardType.Contains("CCombo") ) { cost = 1; }
+        else if (cardType.Contains("CDamage") || cardType.Contains("CRepair") || cardType.Contains("CBuff") || cardType.Contains("CCombo")) { cost = 1; }
         else { cost = 0; }
 
         if (inventory.totalScrap >= cost) { UpdateAndUnlock(cardType); inventory.RemoveScrap(cost); }
@@ -161,7 +162,7 @@ public class DDOLBridge : MonoBehaviour
         {
             addRemoveRef = GameObject.Find("Add/Remove Cards");
             addRemoveScript = addRemoveRef.GetComponent<AddRemoveCardScript>();
-            if(deckBuilderManager == null) { deckBuilderManager = GetComponent<DeckBuilderManager>();}
+            if (deckBuilderManager == null) { deckBuilderManager = GetComponent<DeckBuilderManager>(); }
         }
 
         if (shopManager == null && (sceneName == "Shop" || sceneName == "PT_Shop"))

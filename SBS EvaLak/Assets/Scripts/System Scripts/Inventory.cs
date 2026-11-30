@@ -69,12 +69,14 @@ public class Inventory : MonoBehaviour
     public int battleNumRecord; //highest battle num
 
     public int saveSlot = 1; //either 1 or 2
-    
+
+    public bool debug = false;
+
     private void Start()
     {
-        if(dictionary == null) { dictionary = GetComponent<CardDictionary>(); }
-        if(fullDeckList.Count < dictionary.cardNameList.Count) { fullDeckList = dictionary.cardNameList; }
-        if(fullmechDeckList.Count < dictionary.componentCardList.Count) { fullmechDeckList = dictionary.componentCardList; }
+        if (dictionary == null) { dictionary = GetComponent<CardDictionary>(); }
+        if (fullDeckList.Count < dictionary.cardNameList.Count) { fullDeckList = dictionary.cardNameList; }
+        if (fullmechDeckList.Count < dictionary.componentCardList.Count) { fullmechDeckList = dictionary.componentCardList; }
 
         checkLockList = new List<bool>(new bool[fullDeckList.Count]);
         unlockedMechDeckList = new List<bool>(new bool[fullmechDeckList.Count]);
@@ -105,7 +107,7 @@ public class Inventory : MonoBehaviour
 
         UpdateLockedCards();
         duplicateCards = duplicateList.Count;
-        if(sceneName == "HangarLevel") { battleNum = 0; }
+        if (sceneName == "HangarLevel") { battleNum = 0; }
         if (cardScene) //if scene with cards in it
         {
             if (sceneName == sceneNameList[1] && deckList.Count == 0) { SceneManager.LoadScene("HangarLevel"); } //if enter battle with empty deck, it sends you back to level select
@@ -120,7 +122,7 @@ public class Inventory : MonoBehaviour
             return;
         }
 
-        if(fullDeckList.Contains(cardType) && !deckList.Contains(cardType)) 
+        if (fullDeckList.Contains(cardType) && !deckList.Contains(cardType))
         {
             deckList.Add(cardType);
 
