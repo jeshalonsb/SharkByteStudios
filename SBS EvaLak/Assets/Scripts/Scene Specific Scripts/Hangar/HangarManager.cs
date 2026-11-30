@@ -542,6 +542,13 @@ public class HangarManager : MonoBehaviour
         SceneManager.LoadScene(sceneName);
     }
 
+    public void GoToDeck()
+    {
+        Inventory inventory = GameObject.Find("DDOL").GetComponent<Inventory>();
+        if (inventory.endless == true) { GoToScene("EndlessDeck"); }
+        else { GoToScene("DeckBuildScene"); }
+    }
+
     public void enableButton(GameObject button) { button.SetActive(true); }
     public void disableButton(GameObject button) { button.SetActive(false); }
 }

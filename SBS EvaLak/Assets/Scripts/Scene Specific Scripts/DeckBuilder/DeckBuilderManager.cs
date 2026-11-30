@@ -103,7 +103,7 @@ public class DeckBuilderManager : MonoBehaviour
 
     public void MainMenuReturn()
     {
-        SceneManager.LoadScene("PT_MainMenu");
+        SceneManager.LoadScene("MainMenu");
     }
 
     public void Init()
@@ -317,30 +317,7 @@ public class DeckBuilderManager : MonoBehaviour
         if(!deckOpen) { GridParentDeck.SetActive(false); deckArea.SetActive(true); GridParent.SetActive(true); }
     }
 
-    public void UnloadTextFunction(GameObject o) //this brings an error, but id like to be able to make text seem to scroll up out of sight by deleting top line over and over
-    {
-        TextMeshProUGUI text = o.GetComponent<TextMeshProUGUI>();
-        string currentText = text.text;
-        int startLength = currentText.Length;
-
-        StartCoroutine(UnloadText(currentText, startLength));
-    }
-
-    public IEnumerator UnloadText(string text, int length)
-    {
-        char[] newLineChars = { '\r', '\n' }; //indicators that line is entered
-        int index = 0;
-
-        bool unloaded = false;
-        while(!unloaded)
-        {
-            index = text.IndexOfAny(newLineChars, index); //find index of line break
-            if (index > 0 && text.Length > 0) { text = text.Substring(index, text.Length); } //new text is now without the area before first line break
-
-            if (text.Length == 0) { unloaded = true; break; }
-            yield return new WaitForSeconds(0.001f);
-        }
-    }
+    
 
     public IEnumerator Wait(float delay)
     {

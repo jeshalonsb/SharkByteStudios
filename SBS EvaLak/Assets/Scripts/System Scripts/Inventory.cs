@@ -172,4 +172,9 @@ public class Inventory : MonoBehaviour
     {
         totalScrap -= totalScrapRemove;
     }
+
+    public void SendDeckToInventory(List<string> deck)
+    {
+        deckList = deck;
+    }
 }
