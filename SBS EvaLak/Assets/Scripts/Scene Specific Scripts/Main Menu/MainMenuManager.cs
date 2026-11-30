@@ -3,8 +3,6 @@ using System.IO;
 using NUnit.Framework;
 using TMPro;
 using Unity.VisualScripting;
-using UnityEditor.Overlays;
-using UnityEditor.U2D.Tooling.Analyzer;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
@@ -116,7 +114,7 @@ public class MainMenuManager : MonoBehaviour
 
         if (!File.Exists(filePath)) { text = "No Save Data"; } //chose text for save data
         else if (data.endless) { text = "Endless"; }
-        else if(!data.endless) { text = "Standard"; }
+        else if (!data.endless) { text = "Standard"; }
         else { text = "Error"; }
         tmp.text = text; //update text for save data
 
@@ -159,17 +157,17 @@ public class MainMenuManager : MonoBehaviour
         if (saveslot == 1) { data = saveData._InventoryData1; save = SaveSlot1; load = LoadSlot1; }
         if (saveslot == 2) { data = saveData._InventoryData2; save = SaveSlot2; load = LoadSlot2; }
         else { data = saveData._InventoryData; save = SaveSlot1; load = LoadSlot1; }
-        
+
         int slot;
-        if(save == SaveSlot1) { slot = 1; }
-        else if(save == SaveSlot2) { slot = 2; }
+        if (save == SaveSlot1) { slot = 1; }
+        else if (save == SaveSlot2) { slot = 2; }
         else { slot = 0; }
 
         if (GameMode == "Endless") { data.endless = true; inventory.endless = true; }
         if (GameMode == "Standard") { data.endless = false; inventory.endless = false; }
         saveData.SaveIntoJson(slot);
         UpdateSaveSlotUI(save, data); UpdateSaveSlotUI(load, data);
-        
+
 
         gameModeMenu.SetActive(false);
         loadSaveMenu.SetActive(true);
