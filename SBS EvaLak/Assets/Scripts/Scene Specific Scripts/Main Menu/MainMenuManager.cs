@@ -50,11 +50,7 @@ public class MainMenuManager : MonoBehaviour
         {
             audio.outputAudioMixerGroup = musicMixerGroup;
         }
-        SaveData saveData = GameObject.Find("DDOL").GetComponent<SaveData>();
-        UpdateSaveSlotUI(SaveSlot1, saveData._InventoryData1);
-        UpdateSaveSlotUI(LoadSlot1, saveData._InventoryData1);
-        UpdateSaveSlotUI(SaveSlot2, saveData._InventoryData2);
-        UpdateSaveSlotUI(LoadSlot2, saveData._InventoryData2);
+
     }
 
     public void NewGameMenu()
@@ -77,11 +73,11 @@ public class MainMenuManager : MonoBehaviour
 
         if (slot == 1)
         {
+            //jsonLoader.DeleteData(saveData._InventoryData1, saveData._InventoryData);
             string filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json");
 
             if (File.Exists(filePath))
             {
-                jsonLoader.DeleteData(saveData._InventoryData1, saveData._InventoryData);
                 File.Delete(filePath);
             }
             else { Debug.Log("No file found to delete"); }
@@ -90,11 +86,11 @@ public class MainMenuManager : MonoBehaviour
         }
         if (slot == 2)
         {
-            string filePath = Path.Combine(Application.persistentDataPath, "InventoryData2.json");
+            //jsonLoader.DeleteData(saveData._InventoryData2, saveData._InventoryData);
+            string filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json");
 
             if (File.Exists(filePath))
             {
-                jsonLoader.DeleteData(saveData._InventoryData2, saveData._InventoryData);
                 File.Delete(filePath);
             }
             else { Debug.Log("No file found to delete"); }
@@ -111,15 +107,14 @@ public class MainMenuManager : MonoBehaviour
         TextMeshProUGUI tmp = temp.GetComponent<TextMeshProUGUI>();
         string text;
         if (data.endless) { text = "Endless"; }
-        else if (data.unlockedActionCards.Count <= 16 && data.scrap == 0) { text = "No Save Data"; }
+        else if (!data.endless && data.unlockedActionCards.Count < 16) { text = "No Save Data"; }
         else { text = "Standard"; }
         tmp.text = text;
-        //Debug.Log(text);
 
         temp = saveslot.transform.GetChild(1).gameObject;
         tmp = temp.GetComponent<TextMeshProUGUI>();
         if (data.endless) { text = $"Streak: {data.battleNum}"; }
-        else if (data.unlockedActionCards.Count <= 16 && data.scrap == 0) { text = "No Save Data"; }
+        else if (!data.endless && data.unlockedActionCards.Count < 16) { text = "No Save Data"; }
         else { text = $"{data.unlockedActionCards.Count}/{inventory.fullDeckList}"; }
         tmp.text = text;
 
@@ -151,45 +146,14 @@ public class MainMenuManager : MonoBehaviour
         InventoryData data;
         GameObject save; GameObject load;
 
-
-
-        if (saveslot == 1)
-        {
-            GameObject temp = SaveSlot1.transform.GetChild(0).gameObject;
-            TextMeshProUGUI tmp = temp.GetComponent<TextMeshProUGUI>();
-            tmp.text = GameMode;
-
-            GameObject temp2 = LoadSlot1.transform.GetChild(0).gameObject;
-            TextMeshProUGUI tmp2 = temp.GetComponent<TextMeshProUGUI>();
-            tmp2.text = GameMode;
-
-
-            data = saveData._InventoryData1;
-            save = SaveSlot1; load = LoadSlot1;
-        }
-        if (saveslot == 2)
-        {
-            GameObject temp = SaveSlot2.transform.GetChild(0).gameObject;
-            TextMeshProUGUI tmp = temp.GetComponent<TextMeshProUGUI>();
-            tmp.text = GameMode;
-
-            GameObject temp2 = LoadSlot2.transform.GetChild(0).gameObject;
-            TextMeshProUGUI tmp2 = temp.GetComponent<TextMeshProUGUI>();
-            tmp2.text = GameMode;
-
-            data = saveData._InventoryData2;
-            save = SaveSlot2; load = LoadSlot2;
-        }
+        if (saveslot == 1) { data = saveData._InventoryData1; save = SaveSlot1; load = LoadSlot1; }
+        if (saveslot == 2) { data = saveData._InventoryData2; save = SaveSlot2; load = LoadSlot2; }
         else { data = saveData._InventoryData; save = SaveSlot1; load = LoadSlot1; }
-
-        Debug.Log("Gamemode: " + GameMode);
 
         if (GameMode == "Endless") { data.endless = true; inventory.endless = true; }
         if (GameMode == "Standard") { data.endless = false; inventory.endless = false; }
 
-        saveData.SaveIntoJson();
-
-        //UpdateSaveSlotUI(save, data); UpdateSaveSlotUI(load, data);
+        UpdateSaveSlotUI(save, data); UpdateSaveSlotUI(load, data);
         PlayGame(saveslot);
     }
 
@@ -205,9 +169,7 @@ public class MainMenuManager : MonoBehaviour
     {
         if (!isStarting && target != null && playerCamera != null)
         {
-            GameObject tmp = GameObject.Find("DDOL");
-            JsonLoader jsonLoader = tmp.GetComponent<JsonLoader>();
-            Inventory inventory = tmp.GetComponent<Inventory>();
+            JsonLoader jsonLoader = GameObject.Find("DDOL").GetComponent<JsonLoader>();
 
             jsonLoader.saveslot = slot; //load save data
             jsonLoader.LoadData();
@@ -215,8 +177,6 @@ public class MainMenuManager : MonoBehaviour
             string text = "No Save Data"; //check if save data in slot
             if (slot == 1) { text = SaveSlot1.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>().text; }
             if (slot == 2) { text = SaveSlot2.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>().text; }
-
-            inventory.saveSlot = saveslot;
 
             if (text == "No Save Data") //if there is no save data, initialize it by deleting it
             {

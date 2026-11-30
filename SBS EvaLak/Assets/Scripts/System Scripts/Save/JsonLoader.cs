@@ -12,39 +12,6 @@ public class JsonLoader : MonoBehaviour
     public int saveslot;
     public Inventory inventory;
 
-    void Awake()
-    {
-        LoadDataOnStart();
-    }
-    public void LoadDataOnStart()
-    {
-        filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json");
-        if (File.Exists(filePath))
-        {
-            string json = File.ReadAllText(filePath);
-            InventoryData data = JsonUtility.FromJson<InventoryData>(json);
-            Debug.Log("Loaded Save Slot.");
-
-            saveslot = 1;
-            SendDataToSaveSlots(data);
-        }
-        else { Debug.LogWarning("Save File not found at: " + filePath); }
-
-        filePath = Path.Combine(Application.persistentDataPath, "InventoryData2.json");
-
-        if (File.Exists(filePath))
-        {
-            string json = File.ReadAllText(filePath);
-            InventoryData data = JsonUtility.FromJson<InventoryData>(json);
-            Debug.Log("Loaded Save Slot.");
-
-            saveslot = 2;
-            SendDataToSaveSlots(data);
-        }
-        else { Debug.LogWarning("Save File not found at: " + filePath); }
-
-        saveslot = 0;
-    }
     public void LoadData()
     {
         if (saveslot == 1) { filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json"); }
@@ -59,21 +26,6 @@ public class JsonLoader : MonoBehaviour
             SendDataToInventory(data);
         }
         else { Debug.LogWarning("Save File not found at: " + filePath); }
-    }
-
-    public void SendDataToSaveSlots(InventoryData data)
-    {
-        //save data
-        if (saveslot == 1)
-        {
-            SaveData saveData = GetComponent<SaveData>();
-            saveData._InventoryData1 = data;
-        }
-        if (saveslot == 2)
-        {
-            SaveData saveData = GetComponent<SaveData>();
-            saveData._InventoryData2 = data;
-        }
     }
 
     public void SendDataToInventory(InventoryData data)
