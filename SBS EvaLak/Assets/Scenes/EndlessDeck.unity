@@ -4891,6 +4891,7 @@ MonoBehaviour:
   deckOpen: 0
   modeButton: {fileID: 1181417625}
   deckInformation: {fileID: 462302979}
+  streakInformation: {fileID: 76685779}
   DeckSlots: []
   GridParentDeck: {fileID: 1746197267}
   CardSprites:

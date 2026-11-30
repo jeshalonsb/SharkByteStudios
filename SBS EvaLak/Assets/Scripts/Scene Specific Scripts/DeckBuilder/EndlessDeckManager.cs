@@ -59,6 +59,7 @@ public class EndlessDeckManager : MonoBehaviour
     [SerializeField] bool deckOpen = false;
     [SerializeField] private GameObject modeButton;
     [SerializeField] private GameObject deckInformation;
+    [SerializeField] private GameObject streakInformation;
 
     [SerializeField] private List<GameObject> DeckSlots;
     [SerializeField] private GameObject GridParentDeck;
@@ -135,6 +136,7 @@ public class EndlessDeckManager : MonoBehaviour
         if (GridParentDeck == null) { GridParentDeck = GameObject.Find("CardLayoutGrid-Deck"); }
         if (modeButton == null) { modeButton = GameObject.Find("OpenDeck"); }
         if (deckInformation == null) { deckInformation = GameObject.Find("DeckInfo"); }
+        if (streakInformation == null) { streakInformation = GameObject.Find("StreakInfo"); }
 
         UpdateCardUI();
 
@@ -343,6 +345,13 @@ public class EndlessDeckManager : MonoBehaviour
             GameObject temp = deckInformation.transform.GetChild(1).gameObject;
             TextMeshProUGUI deckTMP = temp.GetComponent<TextMeshProUGUI>();
             deckTMP.text = $"{DeckChoice}";
+        }
+
+        if (streakInformation != null)
+        {
+            GameObject temp = streakInformation.transform.GetChild(1).gameObject;
+            TextMeshProUGUI streakTMP = temp.GetComponent<TextMeshProUGUI>();
+            streakTMP.text = $"{inventory.battleNum}";
         }
     }
 
