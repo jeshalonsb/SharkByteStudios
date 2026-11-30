@@ -6686,6 +6686,9 @@ MonoBehaviour:
   LoadSlot1: {fileID: 1657555018}
   LoadSlot2: {fileID: 468420361}
   saveslot: 0
+  jsonLoader: {fileID: 0}
+  inventory: {fileID: 0}
+  saveData: {fileID: 0}
 --- !u!4 &1584185080
 Transform:
   m_ObjectHideFlags: 0
@@ -9529,7 +9532,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2509000841025483815, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3067040718503342179, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
       propertyPath: m_Pivot.x
@@ -9609,6 +9612,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3067040718503342179, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4030208142829418360, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8668369224286802382, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
