@@ -12,10 +12,10 @@ public class JsonLoader : MonoBehaviour
     public int saveslot;
     public Inventory inventory;
 
-    public void LoadData()
+    public void LoadData(int slot)
     {
-        if (saveslot == 1) { filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json"); }
-        if (saveslot == 2) { filePath = Path.Combine(Application.persistentDataPath, "InventoryData2.json"); }
+        if (slot == 1) { filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json"); }
+        if (slot == 2) { filePath = Path.Combine(Application.persistentDataPath, "InventoryData2.json"); }
 
         if (File.Exists(filePath))
         {
@@ -74,26 +74,46 @@ public class JsonLoader : MonoBehaviour
     public void DeleteData(InventoryData data, InventoryData blankdata)
     {
         if (inventory == null) { inventory = GameObject.Find("DDOL").GetComponent<Inventory>(); }
-        data = blankdata;
 
-        inventory.deckList = data.actionCards;
-        inventory.unlockedDeckList = data.unlockedActionCards;
+        //save slot reset
+        data.actionCards = new List<string>();
+        data.unlockedActionCards = blankdata.unlockedActionCards;
 
-        inventory.mechDeckList = data.componentCards;
-        inventory.mechDeckList = data.unlockedComponentCards;
+        data.componentCards = new List<string>();
+        data.unlockedComponentCards = new List<string>();
 
-        inventory.totalScrap = data.scrap;
+        data.scrap = 0;
 
-        inventory.HeadCardSlot = data.headCardSlot;
-        inventory.ArmsCardSlot = data.armsCardSlot;
-        inventory.LegsCardSlot = data.legsCardSlot;
+        data.headCardSlot = "";
+        data.armsCardSlot = "";
+        data.legsCardSlot = "";
 
-        inventory.HeadCardSlotValue = data.headCardSlotValue;
-        inventory.ArmsCardSlotValue = data.armsCardSlotValue;
-        inventory.LegsCardSlotValue = data.legsCardSlotValue;
+        data.headCardSlotValue = 0;
+        data.armsCardSlotValue = 0;
+        data.legsCardSlotValue = 0;
 
-        inventory.endless = data.endless;
-        inventory.battleNum = data.battleNum;
+        data.endless = false;
+        data.battleNum = 0;
+
+        //inventory reset
+        inventory.deckList = new List<string>();
+        inventory.unlockedDeckList = blankdata.unlockedActionCards;
+
+        inventory.mechDeckList = new List<string>();
+        inventory.mechDeckList = new List<string>();
+
+        inventory.totalScrap = 0;
+
+        inventory.HeadCardSlot = "";
+        inventory.ArmsCardSlot = "";
+        inventory.LegsCardSlot = "";
+
+        inventory.HeadCardSlotValue = 0;
+        inventory.ArmsCardSlotValue = 0;
+        inventory.LegsCardSlotValue = 0;
+
+        inventory.endless = false;
+        inventory.battleNum = 0;
         inventory.saveSlot = data.saveslot;
     }
 }

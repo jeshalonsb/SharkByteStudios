@@ -21,20 +21,21 @@ public class SaveData : MonoBehaviour
     public void OnLevelWasLoaded() //at start of new scene loading
     {
         sceneName = SceneManager.GetActiveScene().name;
-        if (SaveSceneList.Contains(sceneName)) { SaveIntoJson(); }
+        int slot = inventory.saveSlot;
+        if (SaveSceneList.Contains(sceneName)) { SaveIntoJson(slot); }
     }
 
-    public void SaveIntoJson()
+    public void SaveIntoJson(int slot)
     {
         if (inventory == null) { inventory = GameObject.Find("DDOL").GetComponent<Inventory>(); }
-        if (inventory.saveSlot == 1)
+        if (slot == 1)
         { 
             UpdateData(_InventoryData1);
             string saveslot = JsonUtility.ToJson(_InventoryData1);
             System.IO.File.WriteAllText(Application.persistentDataPath + "/InventoryData1.json", saveslot);
             Debug.Log("Saved data to Save Slot 1.");
         }
-        if (inventory.saveSlot == 2)
+        if (slot == 2)
         {
             UpdateData(_InventoryData2);
             string saveslot = JsonUtility.ToJson(_InventoryData2);

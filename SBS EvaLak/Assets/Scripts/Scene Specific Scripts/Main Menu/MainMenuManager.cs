@@ -35,6 +35,10 @@ public class MainMenuManager : MonoBehaviour
 
     public int saveslot;
 
+    public JsonLoader jsonLoader;
+    public Inventory inventory;
+    public SaveData saveData;
+
     public void Awake()
     {
         if (playerCamera == null)
@@ -51,11 +55,16 @@ public class MainMenuManager : MonoBehaviour
             audio.outputAudioMixerGroup = musicMixerGroup;
         }
 
+        jsonLoader = jsonLoader = GameObject.Find("DDOL").GetComponent<JsonLoader>();
+        inventory = GameObject.Find("DDOL").GetComponent<Inventory>();
+        saveData = GameObject.Find("DDOL").GetComponent<SaveData>();
+        jsonLoader.LoadData(1);
+        jsonLoader.LoadData(2);
+
     }
 
     public void NewGameMenu()
     {
-        SaveData saveData = GameObject.Find("DDOL").GetComponent<SaveData>();
         UpdateSaveSlotUI(SaveSlot1, saveData._InventoryData1);
         UpdateSaveSlotUI(LoadSlot1, saveData._InventoryData1);
         UpdateSaveSlotUI(SaveSlot2, saveData._InventoryData2);
@@ -67,17 +76,13 @@ public class MainMenuManager : MonoBehaviour
 
     public void DeleteSave(int slot)
     {
-        JsonLoader jsonLoader = GameObject.Find("DDOL").GetComponent<JsonLoader>();
-        SaveData saveData = GameObject.Find("DDOL").GetComponent<SaveData>();
-        Inventory inventory = GameObject.Find("DDOL").GetComponent<Inventory>();
-
         if (slot == 1)
         {
-            //jsonLoader.DeleteData(saveData._InventoryData1, saveData._InventoryData);
             string filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json");
 
             if (File.Exists(filePath))
             {
+                jsonLoader.DeleteData(saveData._InventoryData2, saveData._InventoryData);
                 File.Delete(filePath);
             }
             else { Debug.Log("No file found to delete"); }
@@ -86,11 +91,11 @@ public class MainMenuManager : MonoBehaviour
         }
         if (slot == 2)
         {
-            //jsonLoader.DeleteData(saveData._InventoryData2, saveData._InventoryData);
             string filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json");
 
             if (File.Exists(filePath))
             {
+                jsonLoader.DeleteData(saveData._InventoryData2, saveData._InventoryData);
                 File.Delete(filePath);
             }
             else { Debug.Log("No file found to delete"); }
@@ -101,28 +106,35 @@ public class MainMenuManager : MonoBehaviour
 
     public void UpdateSaveSlotUI(GameObject saveslot, InventoryData data)
     {
-        Inventory inventory = GameObject.Find("DDOL").GetComponent<Inventory>();
-
         GameObject temp = saveslot.transform.GetChild(0).gameObject;
         TextMeshProUGUI tmp = temp.GetComponent<TextMeshProUGUI>();
         string text;
-        if (data.endless) { text = "Endless"; }
-        else if (!data.endless && data.unlockedActionCards.Count < 16) { text = "No Save Data"; }
-        else { text = "Standard"; }
-        tmp.text = text;
+        string filePath = "";
+        if (saveslot == SaveSlot1 || saveslot == LoadSlot1) { filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json"); }
+        if (saveslot == SaveSlot2 || saveslot == LoadSlot2) { filePath = Path.Combine(Application.persistentDataPath, "InventoryData2.json"); }
 
+
+        if (!File.Exists(filePath)) { text = "No Save Data"; } //chose text for save data
+        else if (data.endless) { text = "Endless"; }
+        else if(!data.endless) { text = "Standard"; }
+        else { text = "Error"; }
+        tmp.text = text; //update text for save data
+
+
+        int unlocked = data.unlockedActionCards.Count; //chose text for progress measure of save data
         temp = saveslot.transform.GetChild(1).gameObject;
         tmp = temp.GetComponent<TextMeshProUGUI>();
-        if (data.endless) { text = $"Streak: {data.battleNum}"; }
-        else if (!data.endless && data.unlockedActionCards.Count < 16) { text = "No Save Data"; }
-        else { text = $"{data.unlockedActionCards.Count}/{inventory.fullDeckList}"; }
-        tmp.text = text;
+
+        if (!File.Exists(filePath)) { text = "No Save Data"; }
+        else if (data.endless) { text = $"Streak: {data.battleNum}"; }
+        else if (!data.endless) { text = $"{unlocked}/{inventory.fullDeckList}"; }
+        else { text = "Error"; }
+        tmp.text = text; //upate text for save data progress
 
     }
 
     public void OpenPlayMenu()
     {
-        SaveData saveData = GameObject.Find("DDOL").GetComponent<SaveData>();
         UpdateSaveSlotUI(SaveSlot1, saveData._InventoryData1);
         UpdateSaveSlotUI(LoadSlot1, saveData._InventoryData1);
         UpdateSaveSlotUI(SaveSlot2, saveData._InventoryData2);
@@ -141,20 +153,30 @@ public class MainMenuManager : MonoBehaviour
 
     public void SelectGameMode(string GameMode)
     {
-        SaveData saveData = GameObject.Find("DDOL").GetComponent<SaveData>();
-        Inventory inventory = GameObject.Find("DDOL").GetComponent<Inventory>();
         InventoryData data;
         GameObject save; GameObject load;
 
         if (saveslot == 1) { data = saveData._InventoryData1; save = SaveSlot1; load = LoadSlot1; }
         if (saveslot == 2) { data = saveData._InventoryData2; save = SaveSlot2; load = LoadSlot2; }
         else { data = saveData._InventoryData; save = SaveSlot1; load = LoadSlot1; }
+        
+        int slot;
+        if(save == SaveSlot1) { slot = 1; }
+        else if(save == SaveSlot2) { slot = 2; }
+        else { slot = 0; }
 
         if (GameMode == "Endless") { data.endless = true; inventory.endless = true; }
         if (GameMode == "Standard") { data.endless = false; inventory.endless = false; }
-
+        saveData.SaveIntoJson(slot);
         UpdateSaveSlotUI(save, data); UpdateSaveSlotUI(load, data);
-        PlayGame(saveslot);
+        
+
+        gameModeMenu.SetActive(false);
+        loadSaveMenu.SetActive(true);
+        deleteSaveMenu.SetActive(false);
+
+        //PlayGame(saveslot);
+        StartCoroutine(ZoomAndSwitchScene());
     }
 
     public void Back()
@@ -169,23 +191,28 @@ public class MainMenuManager : MonoBehaviour
     {
         if (!isStarting && target != null && playerCamera != null)
         {
-            JsonLoader jsonLoader = GameObject.Find("DDOL").GetComponent<JsonLoader>();
+            InventoryData data;
+            GameObject save; GameObject load;
 
-            jsonLoader.saveslot = slot; //load save data
-            jsonLoader.LoadData();
+            if (saveslot == 1) { data = saveData._InventoryData1; save = SaveSlot1; load = LoadSlot1; }
+            if (saveslot == 2) { data = saveData._InventoryData2; save = SaveSlot2; load = LoadSlot2; }
+            else { data = saveData._InventoryData; save = SaveSlot1; load = LoadSlot1; }
 
-            string text = "No Save Data"; //check if save data in slot
-            if (slot == 1) { text = SaveSlot1.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>().text; }
-            if (slot == 2) { text = SaveSlot2.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>().text; }
+            string filePath = "";
+            if (slot == 1) { Path.Combine(Application.persistentDataPath, "InventoryData1.json"); }
+            if (slot == 2) { Path.Combine(Application.persistentDataPath, "InventoryData2.json"); }
+            Debug.Log(slot);
 
-            if (text == "No Save Data") //if there is no save data, initialize it by deleting it
+            if (!File.Exists(filePath))
             {
-                //DeleteSave(slot);
                 saveslot = slot;
                 OpenGameModeMenu();
             }
+            else if (File.Exists(filePath)) { sideMenu.SetActive(false); StartCoroutine(ZoomAndSwitchScene()); }
+            else { StartCoroutine(ZoomAndSwitchScene()); }
 
-            else { sideMenu.SetActive(false); StartCoroutine(ZoomAndSwitchScene()); }
+            UpdateSaveSlotUI(save, data);
+            UpdateSaveSlotUI(load, data);
         }
     }
 
