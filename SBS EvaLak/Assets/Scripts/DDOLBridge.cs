@@ -49,6 +49,8 @@ public class DDOLBridge : MonoBehaviour
             GameObject temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
 
             cardTypeText = temp.GetComponent<TextMeshProUGUI>();
+
+            if(cardTypeText == null) { temp = tempTransform.GetChild(0).gameObject; temp.GetComponent<TextMeshProUGUI>(); }
             cardType = cardTypeText.text;
             Debug.Log("Selected " + cardType);
         }
@@ -88,6 +90,7 @@ public class DDOLBridge : MonoBehaviour
             GameObject temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
 
             cardTypeText = temp.GetComponent<TextMeshProUGUI>();
+            if(cardTypeText == null) { temp = tempTransform.GetChild(0).gameObject; temp.GetComponent<TextMeshProUGUI>(); }
             cardType = cardTypeText.text;
             Debug.Log("Selected " + cardType);
         }
@@ -123,6 +126,7 @@ public class DDOLBridge : MonoBehaviour
             GameObject temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
 
             cardTypeText = temp.GetComponent<TextMeshProUGUI>();
+            if(cardTypeText == null) { temp = tempTransform.GetChild(0).gameObject; temp.GetComponent<TextMeshProUGUI>(); }
             cardType = cardTypeText.text;
             Debug.Log("Selected " + cardType);
         }

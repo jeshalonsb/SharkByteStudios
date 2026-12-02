@@ -220,7 +220,8 @@ public class DeckBuilderManager : MonoBehaviour
             temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
             cardNameText = temp.GetComponent<TextMeshProUGUI>();
             cardNameText.text = cardName;
-            if(cardName == "Card Name") 
+
+            if(cardName == "Card Name") //if no card name then hide the behind text shadow
             {
                 temp = tempTransform.GetChild(0).gameObject;
                 temp.SetActive(false);
@@ -260,7 +261,8 @@ public class DeckBuilderManager : MonoBehaviour
             temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
             cardNameText = temp.GetComponent<TextMeshProUGUI>();
             cardNameText.text = cardName;
-            if (cardName == "Card Name")
+
+            if (cardName == "Card Name") //if no card name then hide the behind text shadow
             {
                 temp = tempTransform.GetChild(0).gameObject;
                 temp.SetActive(false);
@@ -399,7 +401,7 @@ public class DeckBuilderManager : MonoBehaviour
             tempimage.color = Color.white;
 
             //SET NAME
-            temp = tempTransform.GetChild(0).gameObject; //grab the child of card slot
+            temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
             TextMeshProUGUI cardNameText = temp.GetComponent<TextMeshProUGUI>();
             cardNameText.text = card;
 
@@ -449,7 +451,7 @@ public class DeckBuilderManager : MonoBehaviour
 
             foreach (GameObject cardObject in PhysicalInventory)
             {
-                cardTextChild = cardObject.transform.GetChild(0).gameObject;
+                cardTextChild = cardObject.transform.GetChild(1).gameObject;
                 cardTMP = cardTextChild.GetComponent<TextMeshProUGUI>();
                 if (cardTMP.text == card) { listIndex = PhysicalInventory.IndexOf(cardObject); Destroy(PhysicalInventory[listIndex]); PhysicalInventory.RemoveAt(listIndex); break; }
             }
@@ -468,7 +470,7 @@ public class DeckBuilderManager : MonoBehaviour
         if (deckOpen) { mode = "Storage"; }
         else { mode = "Deck"; }
 
-        modeTextChild = modeButton.transform.GetChild(0).gameObject; //grab the child of card slot
+        modeTextChild = modeButton.transform.GetChild(1).gameObject; //grab the child of card slot
         modeText = modeTextChild.GetComponent<TextMeshProUGUI>();
         modeText.text = mode;
     }
