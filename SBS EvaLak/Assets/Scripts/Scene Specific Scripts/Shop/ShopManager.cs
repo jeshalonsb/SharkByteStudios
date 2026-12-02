@@ -248,6 +248,25 @@ public class ShopManager : MonoBehaviour
             temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
             cardNameText = temp.GetComponent<TextMeshProUGUI>();
             cardNameText.text = cardName;
+
+            if(cardName == "Card Name") //if no card name then hide the behind text shadow
+            {
+                temp = tempTransform.GetChild(0).gameObject;
+                temp.SetActive(false);
+                temp = tempTransform.GetChild(2).gameObject;
+                cardNameText = temp.GetComponent<TextMeshProUGUI>();
+                cardNameText.text = GetDisplayText(cardName);
+                temp.SetActive(false);
+            }
+            else 
+            {
+                temp = tempTransform.GetChild(0).gameObject;
+                temp.SetActive(true);
+                temp = tempTransform.GetChild(2).gameObject;
+                cardNameText = temp.GetComponent<TextMeshProUGUI>();
+                cardNameText.text = GetDisplayText(cardName);
+                temp.SetActive(true);
+            }
         }
 
         //SCRAP
@@ -280,6 +299,25 @@ public class ShopManager : MonoBehaviour
             temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
             cardNameText = temp.GetComponent<TextMeshProUGUI>();
             cardNameText.text = cardName;
+
+            if(cardName == "Card Name") //if no card name then hide the behind text shadow
+            {
+                temp = tempTransform.GetChild(0).gameObject;
+                temp.SetActive(false);
+                temp = tempTransform.GetChild(2).gameObject;
+                cardNameText = temp.GetComponent<TextMeshProUGUI>();
+                cardNameText.text = GetDisplayText(cardName);
+                temp.SetActive(false);
+            }
+            else 
+            {
+                temp = tempTransform.GetChild(0).gameObject;
+                temp.SetActive(true);
+                temp = tempTransform.GetChild(2).gameObject;
+                cardNameText = temp.GetComponent<TextMeshProUGUI>();
+                cardNameText.text = GetDisplayText(cardName);
+                temp.SetActive(true);
+            }
         }
     }
 
@@ -295,6 +333,19 @@ public class ShopManager : MonoBehaviour
         {
             return backsprite;
         }
+    }
+
+    public string GetDisplayText(string cardName) 
+    {
+        string displayText = "";
+        if(cardName.Contains("Damage")) { displayText = "DAMAGE"; }
+        if(cardName.Contains("Combo")) { displayText = "COMBO"; }
+        if(cardName.Contains("Repair")) { displayText = "REPAIR"; }
+        if(cardName.Contains("Buff")) { displayText = "MULT"; }
+        if(cardName.Contains("Flamethrower")) { displayText = "FLAME THROWER"; }
+        if(cardName.Contains("Shield")) { displayText = "SHIELD"; }
+        if(cardName.Contains("Heal")) { displayText = "REPAIR+ TIME"; }
+        return displayText;
     }
 
     public void Cutscene()

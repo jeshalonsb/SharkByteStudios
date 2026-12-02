@@ -228,7 +228,7 @@ public class DeckBuilderManager : MonoBehaviour
                 temp = tempTransform.GetChild(2).gameObject;
                 cardNameText = temp.GetComponent<TextMeshProUGUI>();
                 cardNameText.text = GetDisplayText(cardName);
-                temp.SetActive(true);
+                temp.SetActive(false);
             }
             else 
             {
@@ -341,10 +341,10 @@ public class DeckBuilderManager : MonoBehaviour
         if(cardName.Contains("Damage")) { displayText = "DAMAGE"; }
         if(cardName.Contains("Combo")) { displayText = "COMBO"; }
         if(cardName.Contains("Repair")) { displayText = "REPAIR"; }
-        if(cardName.Contains("Buff")) { displayText = "BUFF MULT"; }
+        if(cardName.Contains("Buff")) { displayText = "MULT"; }
         if(cardName.Contains("Flamethrower")) { displayText = "FLAME THROWER"; }
         if(cardName.Contains("Shield")) { displayText = "SHIELD"; }
-        if(cardName.Contains("Heal")) { displayText = "Repair+ TIME"; }
+        if(cardName.Contains("Heal")) { displayText = "REPAIR+ TIME"; }
         return displayText;
     }
 
