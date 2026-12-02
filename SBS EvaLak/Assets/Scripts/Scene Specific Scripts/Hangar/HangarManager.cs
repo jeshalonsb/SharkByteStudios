@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Audio;
+using System.Collections.Generic;
 
 public class HangarManager : MonoBehaviour
 {
@@ -74,6 +75,11 @@ public class HangarManager : MonoBehaviour
     private GameObject planetPanel;
     private GameObject mechUpgradeButton;
 
+    [Header("Endless")]
+    private bool endless;
+    private List<string> activePlanets;
+    private List<bool> activePlanetsStatus = new List<bool>() {true, true, true, true};
+
     public void Awake()
     {
         if (playerCam == null)
@@ -120,6 +126,10 @@ public class HangarManager : MonoBehaviour
         shopLeftClosed = shopDoorLeft.position;
         shopRightClosed = shopDoorRight.position;
 
+        Inventory inventory = GameObject.Find("DDOL").GetComponent<Inventory>();
+        if(inventory.endless == true) { endless = true; activePlanets = inventory.activePlanets; }
+        else { endless = false; }
+        UpdatePlanetsEndless();
     }
 
     #region LevelSelectCutsceneLogic
@@ -172,6 +182,7 @@ public class HangarManager : MonoBehaviour
         planetPanel.SetActive(true);
         for (int i = 0; i <planets.Length; i++)
         {
+            if(endless && activePlanetsStatus[i] == false) { continue; }
             planets[i].SetActive(true);
             planetNameButton[i].SetActive(true);
 
@@ -547,6 +558,24 @@ public class HangarManager : MonoBehaviour
         Inventory inventory = GameObject.Find("DDOL").GetComponent<Inventory>();
         if (inventory.endless == true) { GoToScene("EndlessDeck"); }
         else { GoToScene("DeckBuildScene"); }
+    }
+
+    public void GoToShop() 
+    {
+        Inventory inventory = GameObject.Find("DDOL").GetComponent<Inventory>();
+        if (inventory.endless == true) { GoToScene("PlanetChose"); }
+        else { GoToScene("ShopScene"); }
+    }
+
+    public void UpdatePlanetsEndless() 
+    {
+        if(endless == true) 
+        {
+            if(!activePlanets.Contains("Nature Planet")) { planets[0].SetActive(false); activePlanetsStatus[0] = false; }
+            if(!activePlanets.Contains("Robot Planet")) { planets[1].SetActive(false); activePlanetsStatus[1] = false; }
+            if(!activePlanets.Contains("Round Planet")) { planets[2].SetActive(false); activePlanetsStatus[2] = false; }
+            if(!activePlanets.Contains("Undead Planet")) { planets[3].SetActive(false); activePlanetsStatus[3] = false; }
+        }
     }
 
     public void enableButton(GameObject button) { button.SetActive(true); }

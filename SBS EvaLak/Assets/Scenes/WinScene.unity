@@ -847,10 +847,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 202689927}
-        m_TargetAssemblyTypeName: SceneFade, Assembly-CSharp
-        m_MethodName: FadeAndLoadScene
-        m_Mode: 5
+      - m_Target: {fileID: 278528622}
+        m_TargetAssemblyTypeName: RewardCards, Assembly-CSharp
+        m_MethodName: EndlessContinue
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

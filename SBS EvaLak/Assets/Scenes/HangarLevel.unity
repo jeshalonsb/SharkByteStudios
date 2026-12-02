@@ -4034,8 +4034,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 995425722}
         m_TargetAssemblyTypeName: HangarManager, Assembly-CSharp
-        m_MethodName: GoToScene
-        m_Mode: 5
+        m_MethodName: GoToShop
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -9213,8 +9213,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 995425722}
         m_TargetAssemblyTypeName: HangarManager, Assembly-CSharp
-        m_MethodName: GoToScene
-        m_Mode: 5
+        m_MethodName: GoToDeck
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -13295,7 +13295,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 995425722}
         m_TargetAssemblyTypeName: HangarManager, Assembly-CSharp
-        m_MethodName: GoToDeck
+        m_MethodName: OpenDeckBuild
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

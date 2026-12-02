@@ -41,6 +41,11 @@ public class RewardCards : MonoBehaviour
     private Animator ConfettiAnimator;
     private GameObject confetti;
 
+    private bool endless;
+    private List<string> activePlanets;
+
+    private SceneFade fadeManager;
+
     void Start()
     {
         Initialize(); //initialize the variables
@@ -77,6 +82,11 @@ public class RewardCards : MonoBehaviour
         confetti = GameObject.Find("Confetti");
         ConfettiAnimator = confetti.GetComponent<Animator>();
         confetti.SetActive(false);
+
+        fadeManager = GameObject.Find("FadeManager").GetComponent<SceneFade>();
+
+        endless = inventory.endless;
+        activePlanets = inventory.activePlanets;
     }
 
     public void PickCard()
@@ -185,5 +195,18 @@ public class RewardCards : MonoBehaviour
     {
         temp.transform.localScale = new Vector3(temp.transform.localScale.x * SizeUp, temp.transform.localScale.y * SizeUp, temp.transform.localScale.z * SizeUp);
         temp.transform.localPosition = new Vector3(-3.51f, -2.05f, 7f);
+    }
+
+    public void EndlessContinue() 
+    {
+        if(endless)
+        {
+            int randomPlanet = UnityEngine.Random.Range(0, activePlanets.Count);
+            string planetName = activePlanets[randomPlanet];
+
+            inventory.planetInfo = planetName;
+            fadeManager.FadeAndLoadScene("BattleTestScene");
+        }
+        else { fadeManager.FadeAndLoadScene("BattleTestScene"); }
     }
 }

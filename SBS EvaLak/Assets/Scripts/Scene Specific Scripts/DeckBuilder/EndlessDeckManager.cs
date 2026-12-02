@@ -377,7 +377,7 @@ public class EndlessDeckManager : MonoBehaviour
             case "No Buff":
                 SetDeckList = NoBuffDeck;
                 break;
-            case "Counter":
+            case "Combo":
                 SetDeckList = CounterDeck;
                 break;
             case "Gimmick":

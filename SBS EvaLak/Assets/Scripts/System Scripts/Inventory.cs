@@ -57,6 +57,7 @@ public class Inventory : MonoBehaviour
 
     [Header("BATTLE Data")]
     public string planetInfo; //what planet is the battle taking place in
+    public List<string> activePlanets;
     //DATA for battle
     public int numMult = 0;
     public int numDamage = 0;
