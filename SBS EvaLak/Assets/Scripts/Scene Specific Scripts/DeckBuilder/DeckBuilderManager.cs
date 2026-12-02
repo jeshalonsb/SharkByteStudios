@@ -225,10 +225,18 @@ public class DeckBuilderManager : MonoBehaviour
             {
                 temp = tempTransform.GetChild(0).gameObject;
                 temp.SetActive(false);
+                temp = tempTransform.GetChild(2).gameObject;
+                cardNameText = temp.GetComponent<TextMeshProUGUI>();
+                cardNameText.text = GetDisplayText(cardName);
+                temp.SetActive(true);
             }
             else 
             {
                 temp = tempTransform.GetChild(0).gameObject;
+                temp.SetActive(true);
+                temp = tempTransform.GetChild(2).gameObject;
+                cardNameText = temp.GetComponent<TextMeshProUGUI>();
+                cardNameText.text = GetDisplayText(cardName);
                 temp.SetActive(true);
             }
         }
@@ -266,10 +274,18 @@ public class DeckBuilderManager : MonoBehaviour
             {
                 temp = tempTransform.GetChild(0).gameObject;
                 temp.SetActive(false);
+                temp = tempTransform.GetChild(2).gameObject;
+                cardNameText = temp.GetComponent<TextMeshProUGUI>();
+                cardNameText.text = GetDisplayText(cardName);
+                temp.SetActive(false);
             }
             else
             {
                 temp = tempTransform.GetChild(0).gameObject;
+                temp.SetActive(true);
+                temp = tempTransform.GetChild(2).gameObject;
+                cardNameText = temp.GetComponent<TextMeshProUGUI>();
+                cardNameText.text = GetDisplayText(cardName);
                 temp.SetActive(true);
             }
         }
@@ -319,7 +335,18 @@ public class DeckBuilderManager : MonoBehaviour
         if(!deckOpen) { GridParentDeck.SetActive(false); deckArea.SetActive(true); GridParent.SetActive(true); }
     }
 
-    
+    public string GetDisplayText(string cardName) 
+    {
+        string displayText = "";
+        if(cardName.Contains("Damage")) { displayText = "DAMAGE"; }
+        if(cardName.Contains("Combo")) { displayText = "COMBO"; }
+        if(cardName.Contains("Repair")) { displayText = "REPAIR"; }
+        if(cardName.Contains("Buff")) { displayText = "BUFF MULT"; }
+        if(cardName.Contains("Flamethrower")) { displayText = "FLAME THROWER"; }
+        if(cardName.Contains("Shield")) { displayText = "SHIELD"; }
+        if(cardName.Contains("Heal")) { displayText = "Repair+ TIME"; }
+        return displayText;
+    }
 
     public IEnumerator Wait(float delay)
     {
@@ -404,6 +431,14 @@ public class DeckBuilderManager : MonoBehaviour
             temp = tempTransform.GetChild(1).gameObject; //grab the child of card slot
             TextMeshProUGUI cardNameText = temp.GetComponent<TextMeshProUGUI>();
             cardNameText.text = card;
+
+            temp = tempTransform.GetChild(0).gameObject;
+            temp.SetActive(true);
+            temp = tempTransform.GetChild(2).gameObject;
+            cardNameText = temp.GetComponent<TextMeshProUGUI>();
+            cardNameText.text = GetDisplayText(card);
+            temp.SetActive(true);
+
 
             DisplayCards();
         }
