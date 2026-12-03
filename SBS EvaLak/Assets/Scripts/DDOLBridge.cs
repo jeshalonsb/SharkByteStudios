@@ -94,9 +94,9 @@ public class DDOLBridge : MonoBehaviour
             cardType = cardTypeText.text;
             Debug.Log("Selected " + cardType);
         }
-
-        if (cardType == "") { Debug.Log("No card type found!"); }
-
+        bool cardCheck = true;
+        if (cardType == "" || cardType == "Card Name") { Debug.Log("No card type found!"); cardCheck = false; }
+        
         if (inventory == null)
         {
             Debug.Log("Inventory not found");
@@ -110,7 +110,7 @@ public class DDOLBridge : MonoBehaviour
         else if (cardType.Contains("CDamage") || cardType.Contains("CRepair") || cardType.Contains("CBuff") || cardType.Contains("CCombo")) { cost = 1; }
         else { cost = 0; }
 
-        if (inventory.totalScrap >= cost) { UpdateAndUnlock(cardType); inventory.RemoveScrap(cost); }
+        if (inventory.totalScrap >= cost && cardCheck) { UpdateAndUnlock(cardType); inventory.RemoveScrap(cost); }
     }
 
     public void ScrapCard()
