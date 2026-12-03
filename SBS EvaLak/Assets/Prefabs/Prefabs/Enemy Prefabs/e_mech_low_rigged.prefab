@@ -1938,12 +1938,32 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}
+      propertyPath: m_TagString
+      value: EnemyPrefab
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: bea476589de2aa040a827d71d4384303, type: 2}
+    - target: {fileID: 8879528566716807029, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8879528566716807029, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8879528566716807029, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8879528566716807029, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -2019,8 +2039,66 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}
       insertIndex: 23
       addedObject: {fileID: 7450154934571613278}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5341448877480638370}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5719318810566142704}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6686868026880129093}
   m_SourcePrefab: {fileID: 100100000, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}
+--- !u!1 &8101964316027625327 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}
+  m_PrefabInstance: {fileID: 8984290171574460990}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5341448877480638370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8101964316027625327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f9f7759b35551a479637cf69b5cb195, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardZone
+  cardSpacing: 1.5
+  moveSpeed: 10
+  isPile: 0
+  reorderable: 0
+  enemyZone: 1
+  inventory: {fileID: 0}
+--- !u!114 &5719318810566142704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8101964316027625327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5028a27cfab86c94f8b0838186052725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimationController
+--- !u!114 &6686868026880129093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8101964316027625327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 973a93df40d5db34cb89bdc2422a29a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
+  enemyMaxHealth: 500
+  enemyHP: {fileID: 0}
 --- !u!4 &8873258062858143189 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5a5b5588f7de9d54ebc57aea9cb0b8bb, type: 3}

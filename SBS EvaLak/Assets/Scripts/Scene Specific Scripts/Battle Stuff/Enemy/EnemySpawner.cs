@@ -10,7 +10,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private List<GameObject> crabEnemies;
 
 
-    public Transform spawnPoint;
+    public GameObject spawnPoint;
 
     private GameObject currentEnemy;
 
@@ -54,32 +54,27 @@ public class EnemySpawner : MonoBehaviour
         switch (planet)
         {
             case "nature":
-                currentEnemy = natureEnemies[index];
                 if (currentEnemy != null) Destroy(currentEnemy);
-                currentEnemy.SetActive(true);
+                currentEnemy = Instantiate(natureEnemies[index], spawnPoint.transform);
                 break;
             case "robot":
-                currentEnemy = robotEnemies[index];
                 if (currentEnemy != null) Destroy(currentEnemy);
-                currentEnemy.SetActive(true);
+                currentEnemy = Instantiate(robotEnemies[index], spawnPoint.transform);
                 break;
             case "crab":
-                currentEnemy = crabEnemies[index];
                 if (currentEnemy != null) Destroy(currentEnemy);
-                currentEnemy.SetActive(true);
+                currentEnemy = Instantiate(crabEnemies[index], spawnPoint.transform);
                 break;
             case "undead":
-                currentEnemy = undeadEnemies[index];
                 if (currentEnemy != null) Destroy(currentEnemy);
-                currentEnemy.SetActive(true);
+                currentEnemy = Instantiate(undeadEnemies[index], spawnPoint.transform);
                 break;
         }
-        if (currentEnemy != null) Destroy(currentEnemy);
+        currentEnemy.transform.localPosition = spawnPoint.transform.localPosition;
+        currentEnemy.transform.localRotation = spawnPoint.transform.localRotation;
 
         //currentEnemy = Instantiate(enemyPrefabs[index], transform);
         //currentEnemy.transform.position = spawnPoint.transform.position;
-
-        currentEnemy.SetActive(true);
 
         //Debug.Log("Spawn Point: " + spawnPoint.position);
         //Debug.Log("Enemy Position: " + currentEnemy.transform.position);

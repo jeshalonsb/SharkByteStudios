@@ -1950,12 +1950,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3ac22ea496b482541831515599c7042a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3ac22ea496b482541831515599c7042a, type: 3}
+      propertyPath: m_TagString
+      value: EnemyPrefab
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 3ac22ea496b482541831515599c7042a, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 3e0563490c43ab3409aad7d354171c6f, type: 2}
+    - target: {fileID: 8879528566716807029, guid: 3ac22ea496b482541831515599c7042a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -2031,10 +2039,68 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3ac22ea496b482541831515599c7042a, type: 3}
       insertIndex: 23
       addedObject: {fileID: 9128206923024012788}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ac22ea496b482541831515599c7042a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -6440986372165363882}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ac22ea496b482541831515599c7042a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -314501661094946523}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ac22ea496b482541831515599c7042a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4605620081284179481}
   m_SourcePrefab: {fileID: 100100000, guid: 3ac22ea496b482541831515599c7042a, type: 3}
 --- !u!4 &8316491399582511236 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3ac22ea496b482541831515599c7042a, type: 3}
   m_PrefabInstance: {fileID: 8421913414074996591}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8656424744939465278 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ac22ea496b482541831515599c7042a, type: 3}
+  m_PrefabInstance: {fileID: 8421913414074996591}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-6440986372165363882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8656424744939465278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f9f7759b35551a479637cf69b5cb195, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardZone
+  cardSpacing: 1.5
+  moveSpeed: 10
+  isPile: 0
+  reorderable: 0
+  enemyZone: 1
+  inventory: {fileID: 0}
+--- !u!114 &-314501661094946523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8656424744939465278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 973a93df40d5db34cb89bdc2422a29a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
+  enemyMaxHealth: 500
+  enemyHP: {fileID: 0}
+--- !u!114 &4605620081284179481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8656424744939465278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5028a27cfab86c94f8b0838186052725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimationController

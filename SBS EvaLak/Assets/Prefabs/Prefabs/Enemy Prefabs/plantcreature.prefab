@@ -1468,12 +1468,32 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
+      propertyPath: m_TagString
+      value: EnemyPrefab
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: 8b0df3cd46106fd47a4c02cd7fb828f5, type: 2}
+    - target: {fileID: 8879528566716807029, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8879528566716807029, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 8879528566716807029, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8879528566716807029, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -1549,13 +1569,71 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
       insertIndex: 23
       addedObject: {fileID: 4325199083660511484}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4222672699885311705}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1332528336604584975}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2216124011034804196}
   m_SourcePrefab: {fileID: 100100000, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
 --- !u!4 &5847734935201386183 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
   m_PrefabInstance: {fileID: 6245906152227301676}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6515727194136925309 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f63926576c8819843aaa3c21f03951a1, type: 3}
+  m_PrefabInstance: {fileID: 6245906152227301676}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4222672699885311705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6515727194136925309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5028a27cfab86c94f8b0838186052725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimationController
+--- !u!114 &1332528336604584975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6515727194136925309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 973a93df40d5db34cb89bdc2422a29a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
+  enemyMaxHealth: 500
+  enemyHP: {fileID: 0}
+--- !u!114 &2216124011034804196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6515727194136925309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f9f7759b35551a479637cf69b5cb195, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardZone
+  cardSpacing: 1.5
+  moveSpeed: 10
+  isPile: 0
+  reorderable: 0
+  enemyZone: 1
+  inventory: {fileID: 0}
 --- !u!1001 &6807661149179858797
 PrefabInstance:
   m_ObjectHideFlags: 0
