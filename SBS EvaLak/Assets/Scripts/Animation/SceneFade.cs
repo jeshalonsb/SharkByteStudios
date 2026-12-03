@@ -110,7 +110,9 @@ public class SceneFade : MonoBehaviour
 
     private string CheckIfContinue()
     {
-        if(battleNum < battleCount || endless)
+        string scene = SceneManager.GetActiveScene().name;
+
+        if((battleNum < battleCount || endless) && (scene == "WinScene"))
         {
             sceneName = "BattleSceneTest";
             continueButton.SetActive(true); returnButton.SetActive(false);

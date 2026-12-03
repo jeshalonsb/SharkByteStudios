@@ -371,7 +371,7 @@ MonoBehaviour:
   new3: {fileID: 1659293418}
   cardGameObjectList: []
   temp: {fileID: 0}
-  DeckZone: {fileID: 0}
+  DeckZone: {fileID: 8674649553165428779}
   SizeUp: 75
 --- !u!1 &344020125
 GameObject:

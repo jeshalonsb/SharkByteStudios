@@ -103,7 +103,7 @@ public class RewardCards : MonoBehaviour
             if(roll > chance) { CardRewardType = "action"; }
             else if(roll <= chance) { CardRewardType = "component"; }
             if(chance == 0) { CardRewardType = "action"; }
-            if(endless) { CardRewardType = "component"; }
+            if(endless) { CardRewardType = "endless"; }
 
             switch(CardRewardType)
             {
