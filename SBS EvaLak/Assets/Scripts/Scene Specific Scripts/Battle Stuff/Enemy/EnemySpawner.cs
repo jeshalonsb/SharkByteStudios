@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
@@ -56,22 +57,99 @@ public class EnemySpawner : MonoBehaviour
             case "nature":
                 if (currentEnemy != null) Destroy(currentEnemy);
                 currentEnemy = Instantiate(natureEnemies[index], spawnPoint.transform);
+                if (currentEnemy.gameObject.name.Contains("plantcreature"))
+                {
+                    int childCount = currentEnemy.transform.childCount;
+                    childCount -= 2;
+                    Transform armature = currentEnemy.transform.GetChild(childCount);
+                    armature.localScale = new Vector3(200, 200, 200);
+                }
                 break;
             case "robot":
                 if (currentEnemy != null) Destroy(currentEnemy);
                 currentEnemy = Instantiate(robotEnemies[index], spawnPoint.transform);
+                if (currentEnemy.gameObject.name.Contains("e_mech"))
+                {
+                    int childCount = currentEnemy.transform.childCount;
+                    childCount -= 4;
+                    Transform armature = currentEnemy.transform.GetChild(childCount);
+                    armature.localPosition = new Vector3(0, 0.08f, 0);
+                    armature.localScale = new Vector3(200, 200, 200);
+                }
                 break;
             case "crab":
                 if (currentEnemy != null) Destroy(currentEnemy);
                 currentEnemy = Instantiate(crabEnemies[index], spawnPoint.transform);
+                if (currentEnemy.gameObject.name.Contains("crabble"))
+                {
+                    int childCount = 0;
+                    Transform armature = currentEnemy.transform.GetChild(childCount);
+                    Debug.Log(armature.name);
+                    //armature.rotation = new Quaternion(-90, -150, 0, 0);
+                }
+                else if (currentEnemy.gameObject.name.Contains("bluecrab"))
+                {
+                    int childCount = currentEnemy.transform.childCount;
+                    childCount -= 2;
+                    Transform armature = currentEnemy.transform.GetChild(childCount);
+                    armature.localPosition = new Vector3(0, 0.08f, 0);
+                    armature.localScale = new Vector3(200, 200, 200);
+                }
+                else if (currentEnemy.gameObject.name.Contains("lobster"))
+                {
+                    int childCount = currentEnemy.transform.childCount;
+                    childCount -= 2;
+                    Transform armature = currentEnemy.transform.GetChild(childCount);
+                    Debug.Log(armature.name);
+                    armature.localPosition = new Vector3(0, 1f, 0);
+                    armature.localScale = new Vector3(100, 100, 100);
+                }
                 break;
             case "undead":
                 if (currentEnemy != null) Destroy(currentEnemy);
                 currentEnemy = Instantiate(undeadEnemies[index], spawnPoint.transform);
+                if (currentEnemy.gameObject.name.Contains("undeadguy"))
+                {
+                    int childCount = currentEnemy.transform.childCount;
+                    childCount -= 3;
+                    Transform armature = currentEnemy.transform.GetChild(childCount);
+                    Debug.Log(armature.name);
+                    armature.localScale = new Vector3(200, 200, 200);
+                }
+                else if (currentEnemy.gameObject.name.Contains("robotbug"))
+                {
+                    int childCount = currentEnemy.transform.childCount;
+                    childCount -= 3;
+                    Transform armature = currentEnemy.transform.GetChild(childCount);
+                    Debug.Log(armature.name);
+                    //armature.localPosition = new Vector3(0, 1.5f, 0);
+                    armature.localScale = new Vector3(100, 100, 100);
+                }
+                else if (currentEnemy.gameObject.name.Contains("golem"))
+                {
+                    int childCount = currentEnemy.transform.childCount;
+                    childCount -= 2;
+                    Transform armature = currentEnemy.transform.GetChild(childCount);
+                    Debug.Log(armature.name);
+                    armature.localScale = new Vector3(200, 200, 200);
+                }
                 break;
         }
-        currentEnemy.transform.localPosition = spawnPoint.transform.localPosition;
-        currentEnemy.transform.localRotation = spawnPoint.transform.localRotation;
+        if (currentEnemy.name.Contains("crabble"))
+        {
+            currentEnemy.transform.rotation = Quaternion.Euler(0, 40, 0);
+            currentEnemy.transform.position = spawnPoint.transform.position;
+        }
+        if (currentEnemy.name.Contains("robotbug"))
+        {
+            currentEnemy.transform.position = spawnPoint.transform.localPosition;
+            currentEnemy.transform.localPosition = new Vector3(0, 1f, 0);
+        }
+        else
+        {
+            currentEnemy.transform.position = spawnPoint.transform.localPosition;
+        }
+
 
         //currentEnemy = Instantiate(enemyPrefabs[index], transform);
         //currentEnemy.transform.position = spawnPoint.transform.position;

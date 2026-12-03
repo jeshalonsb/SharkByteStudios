@@ -452,6 +452,37 @@ MonoBehaviour:
   reorderable: 0
   enemyZone: 0
   inventory: {fileID: 0}
+--- !u!1 &113333979
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 113333980}
+  m_Layer: 0
+  m_Name: EnemySpawnSpot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &113333980
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 113333979}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: -0.9063079, z: 0, w: 0.42261827}
+  m_LocalPosition: {x: 7.07, y: -1.81, z: 5.75}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -130, z: 0}
 --- !u!4 &114467786 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1747320398963486116, guid: ac38fcb1b9b10ac488d437d672986e90, type: 3}
@@ -3073,13 +3104,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 510467456}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.8046752, z: -0, w: 0.59371537}
+  m_LocalRotation: {x: 0, y: -0.9063079, z: 0, w: 0.42261827}
   m_LocalPosition: {x: 6.81, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1576349835}
-  m_LocalEulerAnglesHint: {x: 0, y: -107.158, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -130, z: 0}
 --- !u!1 &513051202
 GameObject:
   m_ObjectHideFlags: 0
@@ -21035,7 +21066,7 @@ MonoBehaviour:
   - {fileID: 80586181582467560, guid: ff3e28f5cb46c7249a41d6f76f5b706c, type: 3}
   - {fileID: 7250595894623789063, guid: ced43c8f0f9eb7b458f54758db554674, type: 3}
   - {fileID: 361994591504273012, guid: 055243fd8de18ee4594b788325aa3797, type: 3}
-  spawnPoint: {fileID: 510467456}
+  spawnPoint: {fileID: 113333979}
 --- !u!1001 &1579620529
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27018,3 +27049,4 @@ SceneRoots:
   - {fileID: 523719721}
   - {fileID: 1141591268}
   - {fileID: 1053336366}
+  - {fileID: 113333980}
