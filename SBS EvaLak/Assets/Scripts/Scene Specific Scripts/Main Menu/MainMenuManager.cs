@@ -37,6 +37,7 @@ public class MainMenuManager : MonoBehaviour
     public Inventory inventory;
     public SaveData saveData;
 
+
     public void Awake()
     {
         if (playerCamera == null)
@@ -107,9 +108,10 @@ public class MainMenuManager : MonoBehaviour
         TextMeshProUGUI tmp = temp.GetComponent<TextMeshProUGUI>();
         string text;
         string filePath = "";
+        GameObject star = saveslot.transform.GetChild(2).gameObject;;
         if (saveslot == SaveSlot1 || saveslot == LoadSlot1) { filePath = Path.Combine(Application.persistentDataPath + "/InventoryData1.json"); }
         if (saveslot == SaveSlot2 || saveslot == LoadSlot2) { filePath = Path.Combine(Application.persistentDataPath + "/InventoryData2.json"); }
-
+        
 
         if (!File.Exists(filePath)) { text = "No Save Data"; } //chose text for save data
         else if (data.endless) { text = "Endless"; }
@@ -121,12 +123,16 @@ public class MainMenuManager : MonoBehaviour
         if(File.Exists(filePath)) { unlocked = data.unlockedActionCards.Count; } //chose text for progress measure of save data
         temp = saveslot.transform.GetChild(1).gameObject;
         tmp = temp.GetComponent<TextMeshProUGUI>();
-
+        
         if (!File.Exists(filePath)) { text = "No Save Data"; }
         else if (data.endless) { text = $"Streak: {data.battleNum}"; }
-        else if (!data.endless) { text = $"{unlocked}/{inventory.fullDeckList.Count}"; }
+        else if (!data.endless) { text = $"{unlocked}/{inventory.fullDeckList.Count} CARDS UNLOCKED"; }
         else { text = "Error"; }
         tmp.text = text; //upate text for save data progress
+
+        if(unlocked == inventory.fullDeckList.Count && !data.endless) { star.SetActive(true); }
+        else if(data.battleNum >= 10 && data.endless) { star.SetActive(true); }
+        else { star.SetActive(false); }
 
     }
 

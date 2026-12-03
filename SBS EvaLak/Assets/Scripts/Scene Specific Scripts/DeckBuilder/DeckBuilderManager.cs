@@ -49,6 +49,7 @@ public class DeckBuilderManager : MonoBehaviour
     [SerializeField] bool deckOpen = false;
     [SerializeField] private GameObject modeButton;
     [SerializeField] private GameObject deckInformation;
+    [SerializeField] private GameObject progress;
 
     [SerializeField] private List<GameObject> CardSlots; //UI game object where cards go
     [SerializeField] private GameObject GridParent; //parent gameobject that holds grid of card slots
@@ -135,6 +136,7 @@ public class DeckBuilderManager : MonoBehaviour
         if(GridParentDeck == null) { GridParentDeck = GameObject.Find("CardLayoutGrid-Deck"); }
         if(modeButton == null) { modeButton = GameObject.Find("OpenDeck"); }
         if(deckInformation == null) { deckInformation = GameObject.Find("DeckInfo"); }
+        if(progress == null) {progress = GameObject.Find("Progress");}
 
         if(TemplateCard == null) { TemplateCard = GameObject.Find("TemplateCard"); }
 
@@ -521,6 +523,15 @@ public class DeckBuilderManager : MonoBehaviour
             int deckCount = deckList.Count;
             deckTMP.text = $"{deckCount}/{deckSize}";
 
+        }
+
+        if(progress != null) 
+        {
+            GameObject temp = progress.transform.GetChild(1).gameObject;
+            TextMeshProUGUI progressTMP = temp.GetComponent<TextMeshProUGUI>();
+            int unlockedCards = inventory.unlockedDeckList.Count;
+            int allCards = fullDeckList.Count;
+            progressTMP.text = $"{unlockedCards}/{allCards}";
         }
     }
 }
