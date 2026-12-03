@@ -69,6 +69,20 @@ public class SaveData : MonoBehaviour
         _InventoryData.battleNum = inventory.battleNum;
         _InventoryData.saveslot = slot;
     }
+
+    public void InitializeData(InventoryData jsonData, int slot) 
+    {
+        if(slot == 1) 
+        {
+            //_InventoryData1 = new InventoryData(jsonData);
+            _InventoryData1 = jsonData;
+        }
+        if(slot == 2)
+        {
+            //_InventoryData2 = new InventoryData(jsonData);
+            _InventoryData2 = jsonData;
+        }
+    }
 }
 
 

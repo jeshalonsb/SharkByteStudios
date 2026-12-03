@@ -14,7 +14,7 @@ public class JsonLoader : MonoBehaviour
 
     public InventoryData data;
 
-    public void LoadData(int slot)
+    public InventoryData LoadData(int slot)
     {
         if (slot == 1) { filePath = Path.Combine(Application.persistentDataPath + "/InventoryData1.json"); }
         if (slot == 2) { filePath = Path.Combine(Application.persistentDataPath + "/InventoryData2.json"); }
@@ -26,8 +26,9 @@ public class JsonLoader : MonoBehaviour
             Debug.Log("Loaded Save Slot.");
 
             SendDataToInventory(data, slot);
+            return data;
         }
-        else { Debug.LogWarning("Save File not found at: " + filePath); }
+        else { data = new InventoryData(); Debug.LogWarning("Save File not found at: " + filePath); return data; }
     }
 
     public void SendDataToInventory(InventoryData data, int slot)
@@ -102,25 +103,7 @@ public class JsonLoader : MonoBehaviour
     {
         if (inventory == null) { inventory = GameObject.Find("DDOL").GetComponent<Inventory>(); }
 
-        //save slot reset
-        data.actionCards = new List<string>();
-        data.unlockedActionCards = new List<string>() { "CDamageCard-1-A", "CDamageCard-1-B", "CDamageCard-1-C", "CRepairCard-1-A", "CRepairCard-1-B", "CRepairCard-1-C", "CBuffMultCard-1-A", "CBuffMultCard-1-B", "CBuffMultCard-1-C", "CComboCard-1-A", "CComboCard-1-B", "CComboCard-1-C", "CComboCard-1-D", "CComboCard-1-E", "CComboCard-1-F", "CComboCard-1-G"};
-
-        data.componentCards = new List<string>();
-        data.unlockedComponentCards = new List<string>();
-
-        data.scrap = 0;
-
-        data.headCardSlot = "";
-        data.armsCardSlot = "";
-        data.legsCardSlot = "";
-
-        data.headCardSlotValue = 0;
-        data.armsCardSlotValue = 0;
-        data.legsCardSlotValue = 0;
-
-        data.endless = false;
-        data.battleNum = 0;
+        data = ResetData(data);
 
         //inventory reset
         inventory.deckList = new List<string>();
@@ -142,5 +125,30 @@ public class JsonLoader : MonoBehaviour
         inventory.endless = false;
         inventory.battleNum = 0;
         inventory.saveSlot = data.saveslot;
+    }
+
+    public InventoryData ResetData(InventoryData data)
+    {
+        //save slot reset
+        data.actionCards = new List<string>();
+        data.unlockedActionCards = new List<string>() { "CDamageCard-1-A", "CDamageCard-1-B", "CDamageCard-1-C", "CRepairCard-1-A", "CRepairCard-1-B", "CRepairCard-1-C", "CBuffMultCard-1-A", "CBuffMultCard-1-B", "CBuffMultCard-1-C", "CComboCard-1-A", "CComboCard-1-B", "CComboCard-1-C", "CComboCard-1-D", "CComboCard-1-E", "CComboCard-1-F", "CComboCard-1-G"};
+
+        data.componentCards = new List<string>();
+        data.unlockedComponentCards = new List<string>();
+
+        data.scrap = 0;
+
+        data.headCardSlot = "";
+        data.armsCardSlot = "";
+        data.legsCardSlot = "";
+
+        data.headCardSlotValue = 0;
+        data.armsCardSlotValue = 0;
+        data.legsCardSlotValue = 0;
+
+        data.endless = false;
+        data.battleNum = 0;
+
+        return data;
     }
 }
