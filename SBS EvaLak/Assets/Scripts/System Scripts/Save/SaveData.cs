@@ -17,11 +17,12 @@ public class SaveData : MonoBehaviour
 
     [SerializeField] private List<string> SaveSceneList = new List<string>() { "HangarLevel", "DeckBuildScene", "ShopScene", "MechUpgrade", "BattleSceneTest", "WinScene", "LoseScene" };
     [SerializeField] private string sceneName;
+    int slot;
 
     public void OnLevelWasLoaded() //at start of new scene loading
     {
         sceneName = SceneManager.GetActiveScene().name;
-        int slot = inventory.saveSlot;
+        slot = inventory.saveSlot;
         if (SaveSceneList.Contains(sceneName)) { SaveIntoJson(slot); }
     }
 
@@ -66,7 +67,7 @@ public class SaveData : MonoBehaviour
 
         _InventoryData.endless = inventory.endless;
         _InventoryData.battleNum = inventory.battleNum;
-        _InventoryData.saveslot = inventory.saveSlot;
+        _InventoryData.saveslot = slot;
     }
 }
 

@@ -58,6 +58,7 @@ public class MainMenuManager : MonoBehaviour
         saveData = GameObject.Find("DDOL").GetComponent<SaveData>();
         jsonLoader.LoadData(1);
         jsonLoader.LoadData(2);
+        jsonLoader.LoadData(1);
 
     }
 

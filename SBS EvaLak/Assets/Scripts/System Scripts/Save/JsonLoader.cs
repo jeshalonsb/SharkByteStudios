@@ -12,6 +12,8 @@ public class JsonLoader : MonoBehaviour
     public int saveslot;
     public Inventory inventory;
 
+    public InventoryData data;
+
     public void LoadData(int slot)
     {
         if (slot == 1) { filePath = Path.Combine(Application.persistentDataPath + "/InventoryData1.json"); }
@@ -20,26 +22,51 @@ public class JsonLoader : MonoBehaviour
         if (File.Exists(filePath))
         {
             string json = File.ReadAllText(filePath);
-            InventoryData data = JsonUtility.FromJson<InventoryData>(json);
+            data = JsonUtility.FromJson<InventoryData>(json);
             Debug.Log("Loaded Save Slot.");
 
-            SendDataToInventory(data);
+            SendDataToInventory(data, slot);
         }
         else { Debug.LogWarning("Save File not found at: " + filePath); }
     }
 
-    public void SendDataToInventory(InventoryData data)
+    public void SendDataToInventory(InventoryData data, int slot)
     {
+        SaveData saveData = GetComponent<SaveData>();
+        InventoryData savedata = null;
+
         //save data
-        if (saveslot == 1)
+        if (slot == 1)
         {
-            SaveData saveData = GetComponent<SaveData>();
-            saveData._InventoryData1 = data;
+            savedata = saveData._InventoryData1;
         }
-        if (saveslot == 2)
+        if (slot == 2)
         {
-            SaveData saveData = GetComponent<SaveData>();
-            saveData._InventoryData2 = data;
+            savedata = saveData._InventoryData2;
+        }
+        else { savedata = saveData._InventoryData;}
+
+        if(savedata != null) 
+        {
+            savedata.actionCards = data.actionCards;
+            savedata.unlockedActionCards = data.unlockedActionCards;
+
+            savedata.componentCards = data.componentCards;
+            savedata.unlockedComponentCards = data.unlockedComponentCards;
+
+            savedata.scrap = data.scrap;
+
+            savedata.headCardSlot = data.headCardSlot;
+            savedata.armsCardSlot = data.armsCardSlot;
+            savedata.legsCardSlot = data.legsCardSlot;
+
+            savedata.headCardSlotValue = data.headCardSlotValue;
+            savedata.armsCardSlotValue = data.armsCardSlotValue;
+            savedata.legsCardSlotValue = data.legsCardSlotValue;
+
+            savedata.endless = data.endless;
+            savedata.battleNum = data.battleNum;
+            savedata.saveslot = data.saveslot;
         }
 
         //send to inventory
@@ -77,7 +104,7 @@ public class JsonLoader : MonoBehaviour
 
         //save slot reset
         data.actionCards = new List<string>();
-        data.unlockedActionCards = blankdata.unlockedActionCards;
+        data.unlockedActionCards = new List<string>() { "CDamageCard-1-A", "CDamageCard-1-B", "CDamageCard-1-C", "CRepairCard-1-A", "CRepairCard-1-B", "CRepairCard-1-C", "CBuffMultCard-1-A", "CBuffMultCard-1-B", "CBuffMultCard-1-C", "CComboCard-1-A", "CComboCard-1-B", "CComboCard-1-C", "CComboCard-1-D", "CComboCard-1-E", "CComboCard-1-F", "CComboCard-1-G"};
 
         data.componentCards = new List<string>();
         data.unlockedComponentCards = new List<string>();
@@ -97,7 +124,7 @@ public class JsonLoader : MonoBehaviour
 
         //inventory reset
         inventory.deckList = new List<string>();
-        inventory.unlockedDeckList = blankdata.unlockedActionCards;
+        inventory.unlockedDeckList = data.unlockedActionCards;
 
         inventory.mechDeckList = new List<string>();
         inventory.mechDeckList = new List<string>();
