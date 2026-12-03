@@ -76,11 +76,11 @@ public class MainMenuManager : MonoBehaviour
     {
         if (slot == 1)
         {
-            string filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json");
-
+            string filePath = Path.Combine(Application.persistentDataPath + "/InventoryData1.json");
+            saveslot = slot; jsonLoader.saveslot = slot;
             if (File.Exists(filePath))
             {
-                jsonLoader.DeleteData(saveData._InventoryData2, saveData._InventoryData);
+                jsonLoader.DeleteData(saveData._InventoryData1, saveData._InventoryData1);
                 File.Delete(filePath);
             }
             else { Debug.Log("No file found to delete"); }
@@ -89,11 +89,11 @@ public class MainMenuManager : MonoBehaviour
         }
         if (slot == 2)
         {
-            string filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json");
-
+            string filePath = Path.Combine(Application.persistentDataPath + "/InventoryData2.json");
+            saveslot = slot; jsonLoader.saveslot = slot;
             if (File.Exists(filePath))
             {
-                jsonLoader.DeleteData(saveData._InventoryData2, saveData._InventoryData);
+                jsonLoader.DeleteData(saveData._InventoryData2, saveData._InventoryData2);
                 File.Delete(filePath);
             }
             else { Debug.Log("No file found to delete"); }
@@ -108,8 +108,8 @@ public class MainMenuManager : MonoBehaviour
         TextMeshProUGUI tmp = temp.GetComponent<TextMeshProUGUI>();
         string text;
         string filePath = "";
-        if (saveslot == SaveSlot1 || saveslot == LoadSlot1) { filePath = Path.Combine(Application.persistentDataPath, "InventoryData1.json"); }
-        if (saveslot == SaveSlot2 || saveslot == LoadSlot2) { filePath = Path.Combine(Application.persistentDataPath, "InventoryData2.json"); }
+        if (saveslot == SaveSlot1 || saveslot == LoadSlot1) { filePath = Path.Combine(Application.persistentDataPath + "/InventoryData1.json"); }
+        if (saveslot == SaveSlot2 || saveslot == LoadSlot2) { filePath = Path.Combine(Application.persistentDataPath + "/InventoryData2.json"); }
 
 
         if (!File.Exists(filePath)) { text = "No Save Data"; } //chose text for save data
@@ -198,13 +198,12 @@ public class MainMenuManager : MonoBehaviour
             else { data = saveData._InventoryData; save = SaveSlot1; load = LoadSlot1; }
 
             string filePath = "";
-            if (slot == 1) { Path.Combine(Application.persistentDataPath, "InventoryData1.json"); }
-            if (slot == 2) { Path.Combine(Application.persistentDataPath, "InventoryData2.json"); }
-            Debug.Log(slot);
+            if (slot == 1) { Path.Combine(Application.persistentDataPath + "/InventoryData1.json"); }
+            if (slot == 2) { Path.Combine(Application.persistentDataPath + "/InventoryData2.json"); }
+            saveslot = slot; Debug.Log(slot);
 
             if (!File.Exists(filePath))
             {
-                saveslot = slot;
                 OpenGameModeMenu();
             }
             else if (File.Exists(filePath)) { sideMenu.SetActive(false); StartCoroutine(ZoomAndSwitchScene()); }
