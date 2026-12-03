@@ -207,7 +207,7 @@ GameObject:
   - component: {fileID: 9349762}
   - component: {fileID: 9349765}
   m_Layer: 5
-  m_Name: PlanetName01
+  m_Name: Nature Planet Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1332,8 +1332,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1073741823
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.24705882}
+    rgba: 1073722720
+  m_fontColor: {r: 0.3764706, g: 0.70980394, b: 1, a: 0.24705882}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1469,8 +1469,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1073741823
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.24705882}
+    rgba: 1073722720
+  m_fontColor: {r: 0.3764706, g: 0.70980394, b: 1, a: 0.24705882}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4784,8 +4784,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1073741823
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.24705882}
+    rgba: 1073722720
+  m_fontColor: {r: 0.3764706, g: 0.70980394, b: 1, a: 0.24705882}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5481,6 +5481,8 @@ MonoBehaviour:
   hangarManager: {fileID: 995425722}
   planetName: Round Planet
   DDOL: {fileID: 0}
+  endless: 0
+  activePlanets: []
 --- !u!4 &409729383 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2428304742900941662, guid: 09f472600bce09148ace07ee6740e1cb, type: 3}
@@ -8194,6 +8196,92 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1a0d2020f80bd7841a7f0f91441bee46, type: 3}
+--- !u!1001 &753281382
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2138031499}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.782
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.777
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.62
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_CastShadows
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: aebbb17640b23ec46b564ceaf0a725a2, type: 2}
+    - target: {fileID: 919132149155446097, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_Name
+      value: Sign (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+--- !u!4 &753281383 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+  m_PrefabInstance: {fileID: 753281382}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &758261309
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9051,15 +9139,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Shop
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5302535af1044152a457ed104f1f4b91, type: 2}
-  m_sharedMaterial: {fileID: 2164040, guid: 5302535af1044152a457ed104f1f4b91, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
+  m_sharedMaterial: {fileID: 2147374, guid: 0161d805a3764c089bef00bfe00793f5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4289396664
+  m_fontColor: {r: 0.72156864, g: 1, b: 0.6666667, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -10255,6 +10343,8 @@ MonoBehaviour:
   hangarManager: {fileID: 995425722}
   planetName: Robot Planet
   DDOL: {fileID: 0}
+  endless: 0
+  activePlanets: []
 --- !u!4 &958291825 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5681487986351271712, guid: e09344b36d6de0340b5838cfbd87ab6d, type: 3}
@@ -11843,6 +11933,8 @@ MonoBehaviour:
   hangarManager: {fileID: 995425722}
   planetName: Nature Planet
   DDOL: {fileID: 0}
+  endless: 0
+  activePlanets: []
 --- !u!1 &1092500009
 GameObject:
   m_ObjectHideFlags: 0
@@ -16181,7 +16273,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1478891876}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 12.7}
+  m_LocalPosition: {x: 0, y: 0, z: 5.3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16189,7 +16281,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0, y: 101.1}
+  m_AnchoredPosition: {x: 0, y: 101.1}
   m_SizeDelta: {x: 0, y: -202.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1478891878
@@ -16221,8 +16313,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4289396664
+  m_fontColor: {r: 0.7221037, g: 1, b: 0.6650944, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -16648,6 +16740,8 @@ MonoBehaviour:
   hangarManager: {fileID: 995425722}
   planetName: Undead Planet
   DDOL: {fileID: 0}
+  endless: 0
+  activePlanets: []
 --- !u!1001 &1531472425
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17020,7 +17114,7 @@ GameObject:
   - component: {fileID: 1580809477}
   - component: {fileID: 1580809480}
   m_Layer: 5
-  m_Name: PlanetName02
+  m_Name: Robot Planet Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17821,7 +17915,7 @@ GameObject:
   - component: {fileID: 1645791884}
   - component: {fileID: 1645791887}
   m_Layer: 5
-  m_Name: PlanetName03
+  m_Name: Crab Planet Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19109,6 +19203,88 @@ Transform:
   - {fileID: 91194388}
   m_Father: {fileID: 734634078}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1720753360
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2138031499}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.66
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 7.777
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.625
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: aebbb17640b23ec46b564ceaf0a725a2, type: 2}
+    - target: {fileID: 919132149155446097, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+      propertyPath: m_Name
+      value: Sign
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+--- !u!4 &1720753361 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8f65486d7e369bb42b8e409f6fa8ed97, type: 3}
+  m_PrefabInstance: {fileID: 1720753360}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1726744142
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20583,8 +20759,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1073741823
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.24705882}
+    rgba: 1073722463
+  m_fontColor: {r: 0.3726415, g: 0.7064653, b: 1, a: 0.24705882}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -22184,7 +22360,7 @@ GameObject:
   - component: {fileID: 2004191883}
   - component: {fileID: 2004191886}
   m_Layer: 5
-  m_Name: PlanetName04
+  m_Name: Undead Planet Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23170,6 +23346,8 @@ Transform:
   - {fileID: 1757799467}
   - {fileID: 1323810696}
   - {fileID: 1392951665}
+  - {fileID: 1720753361}
+  - {fileID: 753281383}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &2141451510 stripped
