@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: bluecrab
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: ab9342754453f704cb45fc0456ae06dc, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 4ecd171afed59f64ebb86175cc331946, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: robotbug
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 3ac22ea496b482541831515599c7042a, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 3e0563490c43ab3409aad7d354171c6f, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
