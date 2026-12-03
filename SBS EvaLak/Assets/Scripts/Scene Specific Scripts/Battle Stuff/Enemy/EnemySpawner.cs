@@ -3,7 +3,11 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    [SerializeField] private List<GameObject> enemyPrefabs;
+    [SerializeField] private List<GameObject> natureEnemies;
+    [SerializeField] private List<GameObject> undeadEnemies;
+    [SerializeField] private List<GameObject> robotEnemies;
+    [SerializeField] private List<GameObject> crabEnemies;
+
 
     public Transform spawnPoint;
 
@@ -34,7 +38,7 @@ public class EnemySpawner : MonoBehaviour
                 SpawnEnemy(0);
                 break;
             default: //if cant find planet info
-                SpawnEnemy(Random.Range(0, enemyPrefabs.Count));
+                //SpawnEnemy(Random.Range(0, enemyPrefabs.Count));
                 break;
         }
     }
@@ -43,7 +47,7 @@ public class EnemySpawner : MonoBehaviour
     {
         if (currentEnemy != null) Destroy(currentEnemy);
 
-        currentEnemy = Instantiate(enemyPrefabs[index], transform);
+        //currentEnemy = Instantiate(enemyPrefabs[index], transform);
         //currentEnemy.transform.position = spawnPoint.transform.position;
 
         currentEnemy.SetActive(true);
