@@ -467,6 +467,7 @@ public class DeckBuilderManager : MonoBehaviour
             elapsedTIme += Time.deltaTime;
             yield return null;
         }
+        card.transform.position = endPosition; //if it doesnt in time it tps to end 
     }
 
     public void RemoveCardFromDeckUI(string card, GameObject button)

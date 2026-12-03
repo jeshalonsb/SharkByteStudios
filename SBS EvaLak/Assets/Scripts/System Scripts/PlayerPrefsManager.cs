@@ -9,7 +9,7 @@ public class PlayerPrefsManager : MonoBehaviour
 {
     [Header("Floats")]
     public float gameVolume;
-    public int scrapValue;
+    public int scrapValue = 0;
     //[Header("Strings")]
 
     public Inventory inventory;
@@ -18,6 +18,10 @@ public class PlayerPrefsManager : MonoBehaviour
 
     void Start() // every time a scene starts, set the data to what it is stored
     {
+        if(DDOL == null) { DDOL = GameObject.Find("DDOL"); }
+        if(inventory == null) { inventory = DDOL.GetComponent<Inventory>(); }
+        scrapValue = inventory.totalScrap;
+
         if (PlayerPrefs.HasKey("Game_Volume")) //do this for every ppref variable
         {
             gameVolume = PlayerPrefs.GetFloat("Game_Volume"); //grab it
@@ -26,6 +30,7 @@ public class PlayerPrefsManager : MonoBehaviour
 
             PlayerPrefs.SetFloat("Game_Volume", gameVolume);
         }
+        else { PlayerPrefs.SetFloat("Game_Volume", gameVolume); }
 
         if (PlayerPrefs.HasKey("ScrapValue")) //do this for every ppref variable
         {
@@ -35,19 +40,12 @@ public class PlayerPrefsManager : MonoBehaviour
 
             PlayerPrefs.SetInt("ScrapValue", scrapValue);
         }
-
-        DDOL = GameObject.Find("DDOL");
-        inventory = DDOL.GetComponent<Inventory>();
-        scrapValue = inventory.totalScrap;
-
+        else { PlayerPrefs.SetInt("ScrapValue", scrapValue); }
     }
 
     void Update() //check is ppref is updated 
     {
-        //gameVolume = PlayerPrefs.GetFloat("Game_Volume");
-        //scrapValue = inventory.totalScrap;
-        PlayerPrefs.SetInt("ScrapValue", inventory.totalScrap);
-
+        if (PlayerPrefs.HasKey("ScrapValue") && scrapValue != inventory.totalScrap) { PlayerPrefs.SetInt("ScrapValue", inventory.totalScrap); }
     }
 
 
