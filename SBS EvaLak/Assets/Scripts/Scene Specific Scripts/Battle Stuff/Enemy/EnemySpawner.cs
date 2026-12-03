@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -23,19 +24,24 @@ public class EnemySpawner : MonoBehaviour
         inventory = DDOL.GetComponent<Inventory>();
         planetInfo = inventory.planetInfo;
 
+        int enemyToSpawn;
         switch (planetInfo)
         {
             case "Nature Planet":
-                SpawnEnemy(1);
+                enemyToSpawn = Random.Range(0, natureEnemies.Count);
+                SpawnEnemy("nature", enemyToSpawn);
                 break;
             case "Robot Planet":
-                SpawnEnemy(3);
+                enemyToSpawn = Random.Range(0, robotEnemies.Count);
+                SpawnEnemy("robot", enemyToSpawn);
                 break;
             case "Round Planet":
-                SpawnEnemy(2);
+                enemyToSpawn = Random.Range(0, crabEnemies.Count);
+                SpawnEnemy("crab", enemyToSpawn);
                 break;
             case "Undead Planet":
-                SpawnEnemy(0);
+                enemyToSpawn = Random.Range(0, undeadEnemies.Count);
+                SpawnEnemy("undead", enemyToSpawn);
                 break;
             default: //if cant find planet info
                 //SpawnEnemy(Random.Range(0, enemyPrefabs.Count));
@@ -43,8 +49,31 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    public void SpawnEnemy(int index)
+    public void SpawnEnemy(string planet, int index)
     {
+        switch (planet)
+        {
+            case "nature":
+                currentEnemy = natureEnemies[index];
+                if (currentEnemy != null) Destroy(currentEnemy);
+                currentEnemy.SetActive(true);
+                break;
+            case "robot":
+                currentEnemy = robotEnemies[index];
+                if (currentEnemy != null) Destroy(currentEnemy);
+                currentEnemy.SetActive(true);
+                break;
+            case "crab":
+                currentEnemy = crabEnemies[index];
+                if (currentEnemy != null) Destroy(currentEnemy);
+                currentEnemy.SetActive(true);
+                break;
+            case "undead":
+                currentEnemy = undeadEnemies[index];
+                if (currentEnemy != null) Destroy(currentEnemy);
+                currentEnemy.SetActive(true);
+                break;
+        }
         if (currentEnemy != null) Destroy(currentEnemy);
 
         //currentEnemy = Instantiate(enemyPrefabs[index], transform);
