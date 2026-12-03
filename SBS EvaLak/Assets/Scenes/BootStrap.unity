@@ -877,6 +877,7 @@ MonoBehaviour:
   ArmsCardSlotValue: 0
   LegsCardSlotValue: 0
   planetInfo: 
+  activePlanets: []
   numMult: 0
   numDamage: 0
   numCombo: 0
@@ -884,7 +885,9 @@ MonoBehaviour:
   endless: 0
   battleCount: 3
   battleNum: 0
+  battleNumRecord: 0
   saveSlot: 1
+  debug: 0
 --- !u!114 &1252743145
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1216,6 +1219,23 @@ MonoBehaviour:
   filePath: 
   saveslot: 0
   inventory: {fileID: 1252743144}
+  data:
+    DeckList: fulldeckList
+    actionCards: []
+    unlockedActionCards: []
+    MechList: mechDeckList
+    componentCards: []
+    unlockedComponentCards: []
+    scrap: 0
+    headCardSlot: 
+    armsCardSlot: 
+    legsCardSlot: 
+    headCardSlotValue: 0
+    armsCardSlotValue: 0
+    legsCardSlotValue: 0
+    endless: 0
+    battleNum: 0
+    saveslot: 0
 --- !u!1 &1287399299
 GameObject:
   m_ObjectHideFlags: 0
