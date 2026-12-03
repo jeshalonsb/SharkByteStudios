@@ -211,8 +211,7 @@ public class MainMenuManager : MonoBehaviour
             else if (File.Exists(filePath)) { sideMenu.SetActive(false); StartCoroutine(ZoomAndSwitchScene()); }
             else { StartCoroutine(ZoomAndSwitchScene()); }
 
-            UpdateSaveSlotUI(save, data);
-            UpdateSaveSlotUI(load, data);
+
         }
     }
 

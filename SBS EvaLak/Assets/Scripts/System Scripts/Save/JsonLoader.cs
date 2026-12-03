@@ -67,14 +67,14 @@ public class JsonLoader : MonoBehaviour
 
             savedata.endless = data.endless;
             savedata.battleNum = data.battleNum;
-            savedata.saveslot = data.saveslot;
+            savedata.saveslot = slot;
         }
 
         //send to inventory
-        UpdateData(data);
+        UpdateData(data, slot);
     }
 
-    public void UpdateData(InventoryData data)
+    public void UpdateData(InventoryData data, int slot)
     {
         if (inventory == null) { inventory = GameObject.Find("DDOL").GetComponent<Inventory>(); }
 
@@ -96,7 +96,7 @@ public class JsonLoader : MonoBehaviour
 
         inventory.endless = data.endless;
         inventory.battleNum = data.battleNum;
-        inventory.saveSlot = data.saveslot;
+        inventory.saveSlot = slot;
     }
 
     public void DeleteData(InventoryData data, InventoryData blankdata)
@@ -124,7 +124,7 @@ public class JsonLoader : MonoBehaviour
 
         inventory.endless = false;
         inventory.battleNum = 0;
-        inventory.saveSlot = data.saveslot;
+        inventory.saveSlot = 0;
     }
 
     public InventoryData ResetData(InventoryData data)
@@ -148,6 +148,7 @@ public class JsonLoader : MonoBehaviour
 
         data.endless = false;
         data.battleNum = 0;
+        data.saveslot = 0;
 
         return data;
     }

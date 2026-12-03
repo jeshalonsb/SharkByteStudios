@@ -2074,7 +2074,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardZone
   cardSpacing: 1.5
   moveSpeed: 10
-  isPile: 0
+  isPile: 1
   reorderable: 0
   enemyZone: 1
   inventory: {fileID: 0}
