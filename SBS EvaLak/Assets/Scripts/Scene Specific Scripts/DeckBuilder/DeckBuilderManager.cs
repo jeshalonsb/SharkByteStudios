@@ -413,6 +413,8 @@ public class DeckBuilderManager : MonoBehaviour
         {
             AddCardToDeckUI(cardName, deckArea);
         }
+
+        foreach(GameObject card in PhysicalInventory) {StartCoroutine(MoveCard(card, deckArea, dragduration));}
     }
 
     public void AddCardToDeckUI(string card, GameObject button)
@@ -508,7 +510,7 @@ public class DeckBuilderManager : MonoBehaviour
         if (deckOpen) { mode = "Storage"; }
         else { mode = "Deck"; }
 
-        modeTextChild = modeButton.transform.GetChild(1).gameObject; //grab the child of card slot
+        modeTextChild = modeButton.transform.GetChild(0).gameObject; //grab the child of card slot
         modeText = modeTextChild.GetComponent<TextMeshProUGUI>();
         modeText.text = mode;
     }
