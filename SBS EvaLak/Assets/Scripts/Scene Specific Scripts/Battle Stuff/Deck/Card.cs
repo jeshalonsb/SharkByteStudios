@@ -19,6 +19,7 @@ public class Card : MonoBehaviour
     private static Card popupOwner; // The card whose description is currently showing
 
     public CardZone Zone { get; set; } // Set by CardZone script
+    public bool enemy = false;
 
     private void Awake()
     {

@@ -451,7 +451,9 @@ MonoBehaviour:
   isPile: 0
   reorderable: 0
   enemyZone: 0
+  cards: []
   inventory: {fileID: 0}
+  ownedCards: []
 --- !u!1 &113333979
 GameObject:
   m_ObjectHideFlags: 0
@@ -995,7 +997,9 @@ MonoBehaviour:
   isPile: 0
   reorderable: 1
   enemyZone: 0
+  cards: []
   inventory: {fileID: 0}
+  ownedCards: []
 --- !u!4 &220025923 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2356066806146256126, guid: 3a0b9b3a65c65914296eead626d92861, type: 3}
@@ -1487,7 +1491,9 @@ MonoBehaviour:
   isPile: 0
   reorderable: 0
   enemyZone: 1
+  cards: []
   inventory: {fileID: 0}
+  ownedCards: []
 --- !u!1001 &297526394
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2133,7 +2139,9 @@ MonoBehaviour:
   isPile: 1
   reorderable: 0
   enemyZone: 0
+  cards: []
   inventory: {fileID: 0}
+  ownedCards: []
 --- !u!1 &423436635
 GameObject:
   m_ObjectHideFlags: 0
@@ -2184,7 +2192,9 @@ MonoBehaviour:
   isPile: 1
   reorderable: 0
   enemyZone: 0
+  cards: []
   inventory: {fileID: 0}
+  ownedCards: []
 --- !u!4 &431366680 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6293262871074120198, guid: 561443a57be17814094d0f5adb177178, type: 3}
@@ -3095,7 +3105,9 @@ MonoBehaviour:
   isPile: 1
   reorderable: 0
   enemyZone: 1
+  cards: []
   inventory: {fileID: 0}
+  ownedCards: []
 --- !u!4 &510467458
 Transform:
   m_ObjectHideFlags: 0
@@ -18260,7 +18272,9 @@ MonoBehaviour:
   isPile: 1
   reorderable: 0
   enemyZone: 1
+  cards: []
   inventory: {fileID: 0}
+  ownedCards: []
 --- !u!4 &1295773705
 Transform:
   m_ObjectHideFlags: 0
@@ -22055,7 +22069,9 @@ MonoBehaviour:
   isPile: 0
   reorderable: 0
   enemyZone: 0
+  cards: []
   inventory: {fileID: 0}
+  ownedCards: []
 --- !u!1 &1744987779
 GameObject:
   m_ObjectHideFlags: 0

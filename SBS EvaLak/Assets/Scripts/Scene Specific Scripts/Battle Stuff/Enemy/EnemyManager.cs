@@ -35,14 +35,15 @@ public class EnemyManager : MonoBehaviour
     private Healthbar enemyHP;
     [SerializeField] private int enemyHealth;
     [SerializeField] private int enemyHealthMax;
-    private Card playCard;
-    private int index;
-    private int comboCount; //how many combo cards
+    [SerializeField] private Card playCard;
+    [SerializeField] private int index;
+    [SerializeField] private int comboCount; //how many combo cards
     private int repairCount; //how many heal cards
     private int damageCount; //how many attack cards
     private int buffCount; //how many buff mult cards
-    private bool canBuff;
+    [SerializeField] private bool canBuff;
     private bool playedCards = false;
+
 
     private AnimationController animationController;
 
@@ -118,6 +119,42 @@ public class EnemyManager : MonoBehaviour
             CountCards();
             playedCards = true;
         }
+        else if (cardsType.Contains("damage"))
+        {
+            if (canBuff)
+            {
+                Debug.Log("Buff");
+                index = cardsType.IndexOf("buff");
+                playCard = cards[index];
+
+                StartCoroutine(PlayCards(playCard));
+                UpdateCards();
+                CountCards();
+
+                index = cardsType.IndexOf("damage");
+                playCard = cards[index];
+                Debug.Log("Damage after buff");
+                StartCoroutine(PlayCards(playCard));
+                UpdateCards();
+                CountCards();
+                playedCards = true;
+                canBuff = false;
+            }
+            else
+            {
+                Debug.Log("Damage Card no Buff");
+                while(cardsType.Contains("damage")) 
+                {
+                    index = cardsType.IndexOf("damage");
+                    playCard = cards[index];
+
+                    StartCoroutine(PlayCards(playCard));
+                    UpdateCards();
+                    CountCards();
+                }
+                playedCards = true;
+            }
+        }
         else if (comboCount > 1) //if the enemy is holding more than one combo card, play them together
         {
             if (canBuff)
@@ -141,37 +178,6 @@ public class EnemyManager : MonoBehaviour
                 //comboCount--;
             }
             playedCards = true;
-        }
-        else if (cardsType.Contains("damage"))
-        {
-            if (canBuff)
-            {
-                index = cardsType.IndexOf("buff");
-                playCard = cards[index];
-
-                StartCoroutine(PlayCards(playCard));
-                UpdateCards();
-                CountCards();
-
-                index = cardsType.IndexOf("damage");
-                playCard = cards[index];
-
-                StartCoroutine(PlayCards(playCard));
-                UpdateCards();
-                CountCards();
-                playedCards = true;
-                canBuff = false;
-            }
-            else
-            {
-                index = cardsType.IndexOf("damage");
-                playCard = cards[index];
-
-                StartCoroutine(PlayCards(playCard));
-                UpdateCards();
-                CountCards();
-                playedCards = true;
-            }
         }
         else { playCard = cards[0]; StartCoroutine(PlayCards(playCard)); } //else just play the card in first slot
     }
@@ -206,6 +212,8 @@ public class EnemyManager : MonoBehaviour
             if (duplicate.Item == "damage") { damageCount = duplicate.Count; }
             if (duplicate.Item == "buff") { buffCount = duplicate.Count; }
         }
+
+        if(!cardsType.Contains("combo")) {comboCount = 0;}
 
     }
 
@@ -253,9 +261,17 @@ public class EnemyManager : MonoBehaviour
 
     public void RefillDeck()
     {
-        foreach (Card card in enemyGraveyard.GetAllCards())
+        if(!recycleCardsToDeck)
         {
-            enemyDeck.Add(card);
+            foreach (Card card in enemyGraveyard.GetAllCards())
+            {
+                enemyDeck.Add(card);
+            }
+        }
+
+        if(recycleCardsToDeck) 
+        {
+            Debug.Log("Refill");
         }
     }
 

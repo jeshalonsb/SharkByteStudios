@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1883394385173692269, guid: 1be2ebfcded4baa4aad64d91f2a60661, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2650739950563494981, guid: 1be2ebfcded4baa4aad64d91f2a60661, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -94,6 +98,10 @@ PrefabInstance:
     - target: {fileID: 3363818051276068135, guid: 965aaf96c2eb9a741998496d49ceede5, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7005949025780034938, guid: 965aaf96c2eb9a741998496d49ceede5, type: 3}
+      propertyPath: enemy
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8292812840665623171, guid: 965aaf96c2eb9a741998496d49ceede5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -194,6 +202,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 438888424155173888, guid: 76eedaeb6f0f6bb458fc394f66dfed17, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2817071112121145792, guid: 76eedaeb6f0f6bb458fc394f66dfed17, type: 3}
       propertyPath: m_Name
       value: BuffMultCard-0 Variant (1)
@@ -225,6 +237,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4884244280535817086}
     m_Modifications:
+    - target: {fileID: 1658937604102997254, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4351871992385813706, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
       propertyPath: m_Name
       value: ComboCard-1-A Variant (3)
@@ -304,6 +320,10 @@ PrefabInstance:
       propertyPath: targetPlayer
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1446235215987155937, guid: 48f294791793a2448929695d2b12aceb, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4572069751285307949, guid: 48f294791793a2448929695d2b12aceb, type: 3}
       propertyPath: m_Name
       value: DamageCard-0-A (2)
@@ -375,6 +395,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4884244280535817086}
     m_Modifications:
+    - target: {fileID: 1658937604102997254, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4351871992385813706, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
       propertyPath: m_Name
       value: ComboCard-1-A Variant
@@ -452,6 +476,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1285463105281491844, guid: 48f294791793a2448929695d2b12aceb, type: 3}
       propertyPath: targetPlayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1446235215987155937, guid: 48f294791793a2448929695d2b12aceb, type: 3}
+      propertyPath: enemy
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4572069751285307949, guid: 48f294791793a2448929695d2b12aceb, type: 3}
@@ -541,6 +569,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7005949025780034938, guid: 965aaf96c2eb9a741998496d49ceede5, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8292812840665623171, guid: 965aaf96c2eb9a741998496d49ceede5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.06
@@ -600,6 +632,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4884244280535817086}
     m_Modifications:
+    - target: {fileID: 1658937604102997254, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4351871992385813706, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
       propertyPath: m_Name
       value: ComboCard-1-A Variant (2)
@@ -679,6 +715,10 @@ PrefabInstance:
       propertyPath: targetPlayer
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 904873011324558634, guid: 4c11ad6e844313843950353ffe9c1a32, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2877676220238980326, guid: 4c11ad6e844313843950353ffe9c1a32, type: 3}
       propertyPath: m_Name
       value: DamageCard-1-A (2)
@@ -750,6 +790,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4884244280535817086}
     m_Modifications:
+    - target: {fileID: 1658937604102997254, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4351871992385813706, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
       propertyPath: m_Name
       value: ComboCard-1-A Variant (5)
@@ -827,6 +871,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1285463105281491844, guid: 48f294791793a2448929695d2b12aceb, type: 3}
       propertyPath: targetPlayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1446235215987155937, guid: 48f294791793a2448929695d2b12aceb, type: 3}
+      propertyPath: enemy
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4572069751285307949, guid: 48f294791793a2448929695d2b12aceb, type: 3}
@@ -1097,7 +1145,9 @@ MonoBehaviour:
   isPile: 1
   reorderable: 0
   enemyZone: 1
+  cards: []
   inventory: {fileID: 0}
+  ownedCards: []
 --- !u!114 &1760127109576153557
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1172,6 +1222,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3488361632690970987, guid: ba16051a635914f4997586ead6619b09, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5849172645108884199, guid: ba16051a635914f4997586ead6619b09, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -1209,6 +1263,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 669399805749443919, guid: 4c11ad6e844313843950353ffe9c1a32, type: 3}
       propertyPath: targetPlayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 904873011324558634, guid: 4c11ad6e844313843950353ffe9c1a32, type: 3}
+      propertyPath: enemy
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2877676220238980326, guid: 4c11ad6e844313843950353ffe9c1a32, type: 3}
@@ -1322,6 +1380,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 438888424155173888, guid: 76eedaeb6f0f6bb458fc394f66dfed17, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2817071112121145792, guid: 76eedaeb6f0f6bb458fc394f66dfed17, type: 3}
       propertyPath: m_Name
       value: BuffMultCard-0 Variant
@@ -1409,6 +1471,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8224960168969988570, guid: 0dbfef1c578576348836610c088a4da6, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 1396578065281280598, guid: 0dbfef1c578576348836610c088a4da6, type: 3}
     m_RemovedGameObjects: []
@@ -1443,6 +1509,10 @@ PrefabInstance:
     - target: {fileID: 3363818051276068135, guid: 965aaf96c2eb9a741998496d49ceede5, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7005949025780034938, guid: 965aaf96c2eb9a741998496d49ceede5, type: 3}
+      propertyPath: enemy
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8292812840665623171, guid: 965aaf96c2eb9a741998496d49ceede5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1505,6 +1575,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 669399805749443919, guid: 4c11ad6e844313843950353ffe9c1a32, type: 3}
       propertyPath: targetPlayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 904873011324558634, guid: 4c11ad6e844313843950353ffe9c1a32, type: 3}
+      propertyPath: enemy
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2877676220238980326, guid: 4c11ad6e844313843950353ffe9c1a32, type: 3}
@@ -1594,6 +1668,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7005949025780034938, guid: 965aaf96c2eb9a741998496d49ceede5, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8292812840665623171, guid: 965aaf96c2eb9a741998496d49ceede5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.04
@@ -1653,6 +1731,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4884244280535817086}
     m_Modifications:
+    - target: {fileID: 1658937604102997254, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4351871992385813706, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
       propertyPath: m_Name
       value: ComboCard-1-A Variant (6)
@@ -1728,6 +1810,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4884244280535817086}
     m_Modifications:
+    - target: {fileID: 1658937604102997254, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4351871992385813706, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
       propertyPath: m_Name
       value: ComboCard-1-A Variant (4)
@@ -1807,6 +1893,10 @@ PrefabInstance:
       propertyPath: targetPlayer
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1446235215987155937, guid: 48f294791793a2448929695d2b12aceb, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4572069751285307949, guid: 48f294791793a2448929695d2b12aceb, type: 3}
       propertyPath: m_Name
       value: DamageCard-0-A
@@ -1878,6 +1968,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4884244280535817086}
     m_Modifications:
+    - target: {fileID: 1658937604102997254, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
+      propertyPath: enemy
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4351871992385813706, guid: 7bed38f406679484fbb5ae1d8af402ec, type: 3}
       propertyPath: m_Name
       value: ComboCard-1-A Variant (1)
@@ -1968,6 +2062,10 @@ PrefabInstance:
     - target: {fileID: 3363818051276068135, guid: 965aaf96c2eb9a741998496d49ceede5, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7005949025780034938, guid: 965aaf96c2eb9a741998496d49ceede5, type: 3}
+      propertyPath: enemy
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8292812840665623171, guid: 965aaf96c2eb9a741998496d49ceede5, type: 3}
       propertyPath: m_LocalPosition.x

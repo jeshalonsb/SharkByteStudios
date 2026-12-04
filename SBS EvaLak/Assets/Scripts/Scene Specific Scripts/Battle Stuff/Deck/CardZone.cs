@@ -18,13 +18,13 @@ public class CardZone : MonoBehaviour
 
     private const float pileArriveDistance = 0.05f;
 
-    private List<Card> cards = new List<Card>();
+    [SerializeField] private List<Card> cards = new List<Card>();
 
     public int Count => cards.Count;
 
 
     public Inventory inventory;
-    private List<string> ownedCards;
+    [SerializeField] private List<string> ownedCards;
 
 
     private void Awake()
@@ -39,8 +39,10 @@ public class CardZone : MonoBehaviour
         {
             if (!child.TryGetComponent(out Card card)) continue;
             string name = child.name;
-            if (!enemyZone && !ownedCards.Contains(name)) continue; //only if it is inside your owned cards, and the card zone is not used by an enemy
+            Card childCard = child.gameObject.GetComponent<Card>();
+            if ((!enemyZone && !ownedCards.Contains(name)) && (childCard.enemy == false)) continue; //only if it is inside your owned cards, and the card zone is not used by an enemy
             Add(card);
+
 
             if (!isPile) continue;
             card.transform.SetPositionAndRotation(transform.position, transform.rotation);

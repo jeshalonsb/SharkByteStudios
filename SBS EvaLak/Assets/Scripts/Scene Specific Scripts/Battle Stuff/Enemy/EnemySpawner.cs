@@ -148,6 +148,7 @@ public class EnemySpawner : MonoBehaviour
         else
         {
             currentEnemy.transform.position = spawnPoint.transform.localPosition;
+            currentEnemy.transform.rotation = spawnPoint.transform.rotation;
         }
 
 
