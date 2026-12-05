@@ -185,7 +185,7 @@ GameObject:
   m_Component:
   - component: {fileID: 203106015}
   - component: {fileID: 203106016}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: CardReward-Center
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1123,7 +1123,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1097471325}
   - component: {fileID: 1097471326}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: CardReward-Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1517,7 +1517,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1288881227}
   - component: {fileID: 1288881228}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: CardReward-Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}

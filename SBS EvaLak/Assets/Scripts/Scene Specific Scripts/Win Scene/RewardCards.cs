@@ -6,7 +6,7 @@ public class RewardCards : MonoBehaviour
     public List<string> unlockedDeckList; //bool list of unlocked action cards
     public List<string> fullDeckList; //full list of action cards
     public List<string> duplicateList; //list of duplicate cards
-    public Inventory inventory; 
+    public Inventory inventory;
     public GameObject DDOL;
 
     public List<string> mechDeckList; //list of unlocked component cards
@@ -31,7 +31,7 @@ public class RewardCards : MonoBehaviour
 
     public GameObject new1; //ui to show if card reward is brand new
     public GameObject new2;
-    public GameObject new3; 
+    public GameObject new3;
 
     public List<GameObject> cardGameObjectList;
     public GameObject temp;
@@ -97,15 +97,15 @@ public class RewardCards : MonoBehaviour
 
         for (int i = 0; i < rewardNumber; i++) //for loop to make sure it happens 3 times
         {
-            if(mechDeckList.Count == fullmechdeckList.Count) { chance = 0; } //if you unlocked all component cards, set chance to earn them to zero since we cant earn dupes of it yet
+            if (mechDeckList.Count == fullmechdeckList.Count) { chance = 0; } //if you unlocked all component cards, set chance to earn them to zero since we cant earn dupes of it yet
 
             int roll = Random.Range(0, 100);
-            if(roll > chance) { CardRewardType = "action"; }
-            else if(roll <= chance) { CardRewardType = "component"; }
-            if(chance == 0) { CardRewardType = "action"; }
-            if(endless) { CardRewardType = "endless"; }
+            if (roll > chance) { CardRewardType = "action"; }
+            else if (roll <= chance) { CardRewardType = "component"; }
+            if (chance == 0) { CardRewardType = "action"; }
+            if (endless) { CardRewardType = "endless"; }
 
-            switch(CardRewardType)
+            switch (CardRewardType)
             {
                 case "action":
                     {
@@ -131,10 +131,10 @@ public class RewardCards : MonoBehaviour
                         cardID = Random.Range(0, fullmechdeckList.Count); //card index 
                         cardName = fullmechdeckList[cardID];
 
-                        if (mechDeckList.Contains(cardName)) 
+                        if (mechDeckList.Contains(cardName))
                         {
                             //place for if there is dupe mech component cards, for now this will just pass
-                            i = i - 1; 
+                            i = i - 1;
                             break;
                         }
                         else if (!unlockedDeckList.Contains(cardName))
@@ -154,7 +154,7 @@ public class RewardCards : MonoBehaviour
                     Debug.Log(CardRewardType);
                     break;
             }
-            
+
         }
 
         inventory.UpdateLockedCards();
@@ -177,8 +177,8 @@ public class RewardCards : MonoBehaviour
 
         foreach (var card in fullmechdeckList) //component card rewards
         {
-            if(card != cardReward1 && card != cardReward2 && card != cardReward3) { continue; }
-            
+            if (card != cardReward1 && card != cardReward2 && card != cardReward3) { continue; }
+
             temp = DeckZone.transform.Find(card).gameObject;
             GameObject spawnTemp;
             if (card == cardReward1) { spawnTemp = Instantiate(temp, cardRewardCenter.transform); CardLocation(spawnTemp); }
@@ -191,15 +191,17 @@ public class RewardCards : MonoBehaviour
         if (confetti != null) { confetti.SetActive(true); ConfettiAnimator.SetTrigger("Confetti"); }
     }
 
-    public void CardLocation(GameObject temp) 
+    public void CardLocation(GameObject temp)
     {
         temp.transform.localScale = new Vector3(temp.transform.localScale.x * SizeUp, temp.transform.localScale.y * SizeUp, temp.transform.localScale.z * SizeUp);
         temp.transform.localPosition = new Vector3(-3.51f, -2.05f, 7f);
+        int targetLayer = LayerMask.NameToLayer("UI");
+        temp.layer = targetLayer;
     }
 
-    public void EndlessContinue() 
+    public void EndlessContinue()
     {
-        if(endless)
+        if (endless)
         {
             int randomPlanet = UnityEngine.Random.Range(0, activePlanets.Count);
             string planetName = activePlanets[randomPlanet];
