@@ -9092,7 +9092,7 @@ GameObject:
   - component: {fileID: 852220762}
   - component: {fileID: 852220761}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: ShopText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20092,10 +20092,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3067040718503342179, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4030208142829418360, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
-      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8668369224286802382, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}

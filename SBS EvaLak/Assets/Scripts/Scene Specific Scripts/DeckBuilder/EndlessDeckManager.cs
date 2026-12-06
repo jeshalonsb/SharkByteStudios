@@ -245,7 +245,7 @@ public class EndlessDeckManager : MonoBehaviour
 
     Sprite GetSprite(string card) //grab the sprite data for the card and update it when rendering the cards
     {
-        if(deckOpen)
+        if (deckOpen)
         {
             if (inventory.fullDeckList.Contains(card))
             {
@@ -366,7 +366,7 @@ public class EndlessDeckManager : MonoBehaviour
         DeckChoice = deck;
         List<string> SetDeckList = new List<string>();
 
-        switch(deck)
+        switch (deck)
         {
             case "Standard":
                 SetDeckList = StandardDeck;
@@ -384,9 +384,9 @@ public class EndlessDeckManager : MonoBehaviour
                 SetDeckList = GimmickDeck;
                 break;
             case "Random":
-                for(int i = 0; i < inventory.deckSize; i++)
+                for (int i = 0; i < inventory.deckSize; i++)
                 {
-                    int RandomCardIndex = UnityEngine.Random.Range(0, inventory.fullDeckList.Count); 
+                    int RandomCardIndex = UnityEngine.Random.Range(0, inventory.fullDeckList.Count);
                     string RandomCard = inventory.fullDeckList[RandomCardIndex];
                     SetDeckList.Add(RandomCard);
                 }
@@ -413,6 +413,4 @@ public class EndlessDeckManager : MonoBehaviour
         }
         AddCardToDeckUI(deckName, myButtonGameObject);
     }
-
-    
 }

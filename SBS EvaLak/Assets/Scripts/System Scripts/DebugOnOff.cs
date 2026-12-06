@@ -6,6 +6,7 @@ public class DebugOnOff : MonoBehaviour
     private bool debug = false;
     private GameObject DDOL;
     private Inventory inventory;
+    private GameObject hangarReturn;
 
     private TMP_Text text;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -26,6 +27,10 @@ public class DebugOnOff : MonoBehaviour
         {
             text = GetComponent<TextMeshProUGUI>();
         }
+        if (hangarReturn == null)
+        {
+            hangarReturn = GameObject.Find("HangarButton");
+        }
 
         debug = inventory.debug;
         if (debug)
@@ -35,6 +40,15 @@ public class DebugOnOff : MonoBehaviour
         else
         {
             text.text = "Debug: Off";
+        }
+
+        if (inventory.endless)
+        {
+            hangarReturn.SetActive(true);
+        }
+        else
+        {
+            hangarReturn.SetActive(false);
         }
     }
 

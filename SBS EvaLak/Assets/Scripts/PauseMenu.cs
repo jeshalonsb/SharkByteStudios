@@ -44,9 +44,14 @@ public class PauseMenu : MonoBehaviour
         pausePanel.SetActive(false);
     }
 
-    public void ReturnToMainMenu() 
+    public void ReturnToMainMenu()
     {
         SceneManager.LoadScene("MainMenu");
+    }
+
+    public void ReturnToHangar()
+    {
+        SceneManager.LoadScene("HangarLevel");
     }
 
 }
