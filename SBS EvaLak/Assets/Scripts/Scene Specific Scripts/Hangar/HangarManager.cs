@@ -82,6 +82,8 @@ public class HangarManager : MonoBehaviour
     private List<bool> activePlanetsStatus = new List<bool>() { true, true, true, true };
 
     private TMP_Text shopToPlanets;
+    private string shopText = "Shop";
+    private string planetsText = "Planets";
     public void Awake()
     {
         if (playerCam == null)
@@ -94,7 +96,7 @@ public class HangarManager : MonoBehaviour
         if (shopButton == null) { shopButton = GameObject.Find("SHOP"); }
         if (planetPanel == null) { planetPanel = GameObject.Find("PLANET BUTTONS"); }
         if (mechUpgradeButton == null) { mechUpgradeButton = GameObject.Find("MECHUPGRADE"); }
-
+        if (shopToPlanets == null) { shopToPlanets = GameObject.Find("ShopText").GetComponent<TMP_Text>(); }
         //set inactive at start unless looking at it
         disableButton(deckbuildButton);
         disableButton(shopButton);
@@ -129,8 +131,8 @@ public class HangarManager : MonoBehaviour
         shopRightClosed = shopDoorRight.position;
 
         Inventory inventory = GameObject.Find("DDOL").GetComponent<Inventory>();
-        if (inventory.endless == true) { endless = true; activePlanets = inventory.activePlanets; }
-        else { endless = false; }
+        if (inventory.endless == true) { endless = true; activePlanets = inventory.activePlanets; shopToPlanets.text = planetsText; }
+        else { endless = false; shopToPlanets.text = shopText; }
         UpdatePlanetsEndless();
     }
 
