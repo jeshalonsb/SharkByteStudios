@@ -68,7 +68,7 @@ public class CardGen : MonoBehaviour
     [SerializeField] private GameObject templateCard;
     [SerializeField] private GameObject deckZone;
 
-    [SerializeField] private bool doneGen = false;
+    public bool doneGen = false;
     [SerializeField] private bool action;
     [SerializeField] private bool component;
     [SerializeField] private bool needScripts;

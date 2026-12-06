@@ -46,13 +46,24 @@ public class RewardCards : MonoBehaviour
 
     private SceneFade fadeManager;
 
+    [SerializeField] private CardGen cardGen;
+    [SerializeField] private bool cardInsantiated = false;
+
     void Start()
     {
         Initialize(); //initialize the variables
-        PickCard();
-        DisplayCards();
+        //PickCard();
+        //DisplayCards();
     }
 
+    public void Update() 
+    {
+        if(cardGen.doneGen == true && cardInsantiated == false) 
+        {
+            PickCard();
+            DisplayCards();
+        }
+    }
     public void Initialize()
     {
         DDOL = GameObject.Find("DDOL");
@@ -87,6 +98,9 @@ public class RewardCards : MonoBehaviour
 
         endless = inventory.endless;
         activePlanets = inventory.activePlanets;
+
+        if(cardGen == null) { cardGen = GameObject.Find("CardGen").GetComponent<CardGen>(); }
+        cardInsantiated = false;
     }
 
     public void PickCard()
@@ -189,6 +203,7 @@ public class RewardCards : MonoBehaviour
         }
 
         if (confetti != null) { confetti.SetActive(true); ConfettiAnimator.SetTrigger("Confetti"); }
+        cardInsantiated = true;
     }
 
     public void CardLocation(GameObject temp)
