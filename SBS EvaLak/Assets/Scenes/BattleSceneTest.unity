@@ -4177,7 +4177,7 @@ MonoBehaviour:
   deck: {fileID: 1181560423}
   playerHP: {fileID: 1754180241}
   enemyHP: {fileID: 1459432178}
-  winScene: IFTHISDONTWORKCRY
+  winScene: WinScene
   loseScene: LoseScene
   sceneFade: {fileID: 0}
 --- !u!1 &756269776
