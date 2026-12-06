@@ -7,6 +7,7 @@ public class PauseMenu : MonoBehaviour
 {
     public GameObject pausePanel;
     public Slider audioSlider;
+    public bool isPauseOpen = false;
 
     public void Start()
     {
@@ -18,6 +19,12 @@ public class PauseMenu : MonoBehaviour
         AudioManager.Instance.SetMasterVolume(savedVolume);
 
         audioSlider.onValueChanged.AddListener(SetVolume);
+        isPauseOpen = false;
+    }
+
+    public void Update() 
+    {
+        pausePanel.SetActive(isPauseOpen);
     }
 
     public void SetVolume(float sliderValue)
@@ -28,9 +35,9 @@ public class PauseMenu : MonoBehaviour
         PlayerPrefs.Save();
     }
 
-    public void PauseOpen()
+    public void PauseOpenClose()
     {
-        pausePanel.SetActive(true);
+        isPauseOpen = !isPauseOpen;
     }
     public void PauseClose()
     {

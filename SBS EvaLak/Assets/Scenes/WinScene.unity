@@ -226,6 +226,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardHover
   hoverSpeed: 3
   hoverHeight: 15
+  startPosition: {x: 0, y: 0, z: 0}
   delay: 1
   canMove: 0
 --- !u!222 &203106017
@@ -1300,6 +1301,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardHover
   hoverSpeed: 3
   hoverHeight: 15
+  startPosition: {x: 0, y: 0, z: 0}
   delay: 0
   canMove: 0
 --- !u!222 &1097471327
@@ -1707,6 +1709,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardHover
   hoverSpeed: 3
   hoverHeight: 15
+  startPosition: {x: 0, y: 0, z: 0}
   delay: 2
   canMove: 0
 --- !u!222 &1288881229

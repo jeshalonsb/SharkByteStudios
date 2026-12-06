@@ -20006,6 +20006,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1367811486}
     m_Modifications:
+    - target: {fileID: 2289006468836394806, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2509000841025483815, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
       propertyPath: m_Name
       value: PauseCanvas
@@ -20088,6 +20092,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3067040718503342179, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4030208142829418360, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8668369224286802382, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

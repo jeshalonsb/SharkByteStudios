@@ -194,7 +194,8 @@ public class RewardCards : MonoBehaviour
     public void CardLocation(GameObject temp)
     {
         temp.transform.localScale = new Vector3(temp.transform.localScale.x * SizeUp, temp.transform.localScale.y * SizeUp, temp.transform.localScale.z * SizeUp);
-        temp.transform.localPosition = new Vector3(-3.51f, -2.05f, 7f);
+        //temp.transform.localPosition = new Vector3(-3.51f, -2.05f, 7f);
+        temp.transform.localPosition = Vector3.zero;
         int targetLayer = LayerMask.NameToLayer("UI");
         temp.layer = targetLayer;
     }

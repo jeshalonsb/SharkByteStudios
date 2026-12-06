@@ -342,6 +342,7 @@ public class CardGen : MonoBehaviour
             spriteRender = temp.GetComponent<SpriteRenderer>();
             if (spriteRender == null) { spriteRender = temp.AddComponent<SpriteRenderer>(); }
             AddSprite(temp, cardSprite);
+            if(!showSR) { spriteRender.enabled = false; }
 
             tmp = temp.transform.GetChild(1).gameObject.GetComponent<TextMeshProUGUI>(); //get text object
             
