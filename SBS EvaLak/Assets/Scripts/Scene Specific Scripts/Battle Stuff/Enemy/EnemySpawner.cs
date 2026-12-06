@@ -137,10 +137,15 @@ public class EnemySpawner : MonoBehaviour
         }
         if (currentEnemy.name.Contains("crabble"))
         {
-            currentEnemy.transform.rotation = Quaternion.Euler(0, 40, 0);
+            currentEnemy.transform.localRotation = Quaternion.Euler(0, 180, 0);
             currentEnemy.transform.position = spawnPoint.transform.position;
         }
-        if (currentEnemy.name.Contains("robotbug"))
+        else if (currentEnemy.name.Contains("reptile"))
+        {
+            currentEnemy.transform.localRotation = Quaternion.Euler(0, 0, 0);
+            currentEnemy.transform.position = spawnPoint.transform.position;
+        }
+        else if (currentEnemy.name.Contains("robotbug"))
         {
             currentEnemy.transform.position = spawnPoint.transform.localPosition;
             currentEnemy.transform.localPosition = new Vector3(0, 1f, 0);
