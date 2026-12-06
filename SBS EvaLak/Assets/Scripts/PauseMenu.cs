@@ -36,4 +36,10 @@ public class PauseMenu : MonoBehaviour
     {
         pausePanel.SetActive(false);
     }
+
+    public void ReturnToMainMenu() 
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
+
 }

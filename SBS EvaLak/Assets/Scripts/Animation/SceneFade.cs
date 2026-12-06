@@ -48,6 +48,7 @@ public class SceneFade : MonoBehaviour
             endless = inventory.endless;
             battleNum = battleNum + 1; 
             inventory.battleNum = battleNum; //increase number since win
+            if(inventory.battleNumRecord < battleNum){ inventory.battleNumRecord = battleNum; }
 
             continueButton = GameObject.Find("Continue");
             returnButton = GameObject.Find("BackToHanger");
@@ -117,7 +118,8 @@ public class SceneFade : MonoBehaviour
             sceneName = "BattleSceneTest";
             continueButton.SetActive(true); returnButton.SetActive(false);
         }
-        else { sceneName = "HangarLevel"; continueButton.SetActive(false); returnButton.SetActive(true); }
+        else if (scene == "WinScene"){ sceneName = "HangarLevel"; continueButton.SetActive(false); returnButton.SetActive(true); }
+        else { return "HangarLevel";}
         return sceneName;
     }
 }

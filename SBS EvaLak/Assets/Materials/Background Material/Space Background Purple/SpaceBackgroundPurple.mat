@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: SpaceBackgroundBlack
+  m_Name: SpaceBackgroundPurple
   m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -30,11 +30,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: f7adaac4d5a29c447b4de869fe71aa96, type: 3}
-        m_Scale: {x: 1, y: 2.0501}
+        m_Texture: {fileID: 2800000, guid: 6e763fc027cb15040b3c776276b616a1, type: 3}
+        m_Scale: {x: 15, y: 15}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: a91b921e851ac7f45915d84d27548fb2, type: 3}
+        m_Texture: {fileID: 2800000, guid: 3884e2bab2175c04489c3d8e659e9d93, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -54,19 +54,19 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: f7adaac4d5a29c447b4de869fe71aa96, type: 3}
-        m_Scale: {x: 1, y: 2.0501}
+        m_Texture: {fileID: 2800000, guid: 6e763fc027cb15040b3c776276b616a1, type: 3}
+        m_Scale: {x: 15, y: 15}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
-        m_Texture: {fileID: 2800000, guid: 0f2c98b1612c1e84fad827e22c66014c, type: 3}
+        m_Texture: {fileID: 2800000, guid: 07c3d0303d9ef2341bd0c157460b5fc3, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
-        m_Texture: {fileID: 2800000, guid: a0e39ed92b5c10748abcc071047205f1, type: 3}
+        m_Texture: {fileID: 2800000, guid: 53f2ad9bc1b0bd749bc35266fa7e6dd7, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ParallaxMap:
-        m_Texture: {fileID: 2800000, guid: ab1da8d3ad269ab468d0d57c9d9461cb, type: 3}
+        m_Texture: {fileID: 2800000, guid: 6e7a6c88119a2e8409ef79a07d6e3de9, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
@@ -126,7 +126,7 @@ Material:
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!114 &8308058411607608025
+--- !u!114 &3735546905263096902
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}

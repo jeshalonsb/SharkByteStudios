@@ -14,6 +14,7 @@ public class MechUpgradeManager : MonoBehaviour
     private GameObject DDOL;
     [SerializeField] private CameraControl cameraControl;
     [SerializeField] private GameObject mainCamera;
+    [SerializeField] private bool debug;
 
     [Header("Card Information")]
     [SerializeField] private string cardName;
@@ -55,6 +56,7 @@ public class MechUpgradeManager : MonoBehaviour
     [SerializeField] private CardType SlotType;
 
     [SerializeField] private GameObject returnSlot;
+    [SerializeField] private GameObject debugButton;
 
     //buttons from Camera Control
     [SerializeField] private GameObject upHeadButton;
@@ -106,6 +108,7 @@ public class MechUpgradeManager : MonoBehaviour
         DisplayCards();
 
         UpdateStatUI();
+        debug = inventory.debug;
     }
 
     private void Update()
@@ -118,6 +121,8 @@ public class MechUpgradeManager : MonoBehaviour
         UpdateStatUI();
 
         returnSlot.SetActive(true);
+        debug = inventory.debug;
+        debugButton.SetActive(debug);
     }
 
     void GetCards() //get all card slots from ui grid, put them in list
@@ -728,5 +733,11 @@ public class MechUpgradeManager : MonoBehaviour
 
         isMoving = false;
         DeleteAnim();
+    }
+
+    public void UnlockAllComponentCards() 
+    {
+        inventory.mechDeckList = inventory.fullmechDeckList; //unlock all cards
+        SceneManager.LoadScene("MechUpgrade"); //reload scene, which saves this change and reloads UI
     }
 }

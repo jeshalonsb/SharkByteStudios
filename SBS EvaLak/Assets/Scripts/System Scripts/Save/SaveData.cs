@@ -28,6 +28,7 @@ public class SaveData : MonoBehaviour
 
     public void SaveIntoJson(int slot)
     {
+        Debug.Log("Save data is currently saving to save slot " + slot);
         if (inventory == null) { inventory = GameObject.Find("DDOL").GetComponent<Inventory>(); }
         if (slot == 1)
         { 
@@ -67,7 +68,8 @@ public class SaveData : MonoBehaviour
 
         _InventoryData.endless = inventory.endless;
         _InventoryData.battleNum = inventory.battleNum;
-        _InventoryData.saveslot = slot;
+        _InventoryData.battleNumRecord = inventory.battleNumRecord;
+        _InventoryData.saveslot = inventory.saveSlot;
     }
 
     public void InitializeData(InventoryData jsonData, int slot) 
@@ -76,11 +78,13 @@ public class SaveData : MonoBehaviour
         {
             //_InventoryData1 = new InventoryData(jsonData);
             _InventoryData1 = jsonData;
+            _InventoryData1.saveslot = 1;
         }
         if(slot == 2)
         {
             //_InventoryData2 = new InventoryData(jsonData);
             _InventoryData2 = jsonData;
+            _InventoryData2.saveslot = 2;
         }
     }
 }
@@ -112,6 +116,7 @@ public class InventoryData
 
     [Header("Game Mode Data")]
     public bool endless; //save your gamemode
-    public int battleNum; //save how many battles youve done if endless
+    public int battleNum; //save how many battles youve done in row (current) standard/endless
+    public int battleNumRecord; //stores longest amount of battles done in row (endless)
     public int saveslot;
 }

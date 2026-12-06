@@ -26,7 +26,7 @@ public class PlayerPrefsManager : MonoBehaviour
         {
             gameVolume = PlayerPrefs.GetFloat("Game_Volume"); //grab it
 
-            Debug.Log(gameVolume);
+            //Debug.Log(gameVolume);
 
             PlayerPrefs.SetFloat("Game_Volume", gameVolume);
         }
@@ -36,7 +36,7 @@ public class PlayerPrefsManager : MonoBehaviour
         {
             scrapValue = PlayerPrefs.GetInt("ScrapValue"); //grab it
 
-            Debug.Log(scrapValue);
+            //Debug.Log(scrapValue);
 
             PlayerPrefs.SetInt("ScrapValue", scrapValue);
         }

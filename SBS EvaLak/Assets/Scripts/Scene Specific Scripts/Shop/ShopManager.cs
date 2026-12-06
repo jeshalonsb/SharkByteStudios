@@ -113,14 +113,8 @@ public class ShopManager : MonoBehaviour
         DisplayCards();
         ScrollCards();
 
-        if (inventory.debug)
-        {
-            debugButton.SetActive(true);
-        }
-        else
-        {
-            debugButton.SetActive(false);
-        }
+        bool debug = inventory.debug;
+        debugButton.SetActive(debug);
     }
 
 
@@ -481,6 +475,11 @@ public class ShopManager : MonoBehaviour
         modeTextChild = modeButton.transform.GetChild(0).gameObject; //grab the child of card slot
         modeText = modeTextChild.GetComponent<TextMeshProUGUI>();
         modeText.text = mode;
+    }
+
+    public void DebugBuyAll() 
+    {
+        inventory.deckList = inventory.fullDeckList;
     }
 }
 

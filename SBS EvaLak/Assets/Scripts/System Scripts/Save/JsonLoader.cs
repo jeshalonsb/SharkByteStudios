@@ -23,8 +23,8 @@ public class JsonLoader : MonoBehaviour
         {
             string json = File.ReadAllText(filePath);
             data = JsonUtility.FromJson<InventoryData>(json);
-            Debug.Log("Loaded Save Slot.");
-
+            Debug.Log("Loaded Save Slot " + slot + ", from " + filePath);
+            Debug.Log("Endless Mode is set to " + data.endless + ", in slot " + slot);
             SendDataToInventory(data, slot);
             return data;
         }
@@ -47,6 +47,9 @@ public class JsonLoader : MonoBehaviour
         }
         else { savedata = saveData._InventoryData;}
 
+        Debug.Log("SendDataToInventory() + slot: " + slot);
+        Debug.Log("Endless Mode is set to " + data.endless + ", in slot " + slot);
+
         if(savedata != null) 
         {
             savedata.actionCards = data.actionCards;
@@ -67,6 +70,7 @@ public class JsonLoader : MonoBehaviour
 
             savedata.endless = data.endless;
             savedata.battleNum = data.battleNum;
+            savedata.battleNumRecord = data.battleNumRecord;
             savedata.saveslot = slot;
         }
 
@@ -96,6 +100,7 @@ public class JsonLoader : MonoBehaviour
 
         inventory.endless = data.endless;
         inventory.battleNum = data.battleNum;
+        inventory.battleNumRecord = data.battleNumRecord;
         inventory.saveSlot = slot;
     }
 
@@ -124,6 +129,7 @@ public class JsonLoader : MonoBehaviour
 
         inventory.endless = false;
         inventory.battleNum = 0;
+        inventory.battleNumRecord = 0;
         inventory.saveSlot = 0;
     }
 
@@ -148,6 +154,7 @@ public class JsonLoader : MonoBehaviour
 
         data.endless = false;
         data.battleNum = 0;
+        data.battleNumRecord = 0;
         data.saveslot = 0;
 
         return data;

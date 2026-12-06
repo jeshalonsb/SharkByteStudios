@@ -108,7 +108,7 @@ public class Inventory : MonoBehaviour
 
         UpdateLockedCards();
         duplicateCards = duplicateList.Count;
-        if (sceneName == "HangarLevel") { battleNum = 0; }
+        if (sceneName == "HangarLevel") { if(battleNumRecord < battleNum){ battleNumRecord = battleNum; } battleNum = 0; }
         if (cardScene) //if scene with cards in it
         {
             if (sceneName == sceneNameList[1] && deckList.Count == 0) { SceneManager.LoadScene("HangarLevel"); } //if enter battle with empty deck, it sends you back to level select
