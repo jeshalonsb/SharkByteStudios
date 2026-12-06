@@ -26,6 +26,7 @@ public class CardGen : MonoBehaviour
     [Header("Bools")]
     public bool targetPlayer = false;
     public bool damageRange = false;
+    public bool showSR = true;
 
     [Header("Object References")]
     public Image cardImage;
@@ -156,6 +157,7 @@ public class CardGen : MonoBehaviour
             if (spriteRender == null) { spriteRender = temp.AddComponent<SpriteRenderer>(); }
             AddSprite(temp, cardSprite);
 
+            if(!showSR) { spriteRender.enabled = false; }
             if (needScripts) { SetUp(cardType, cardValueList[i]); }//set up card data
 
             temp = null; //reset info before next card in for loop
