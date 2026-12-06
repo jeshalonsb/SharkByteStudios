@@ -2544,7 +2544,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4030208142829418360, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8668369224286802382, guid: 57e0cce4ae69d5445920a18dd0298c60, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2569,7 +2569,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 447381226}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f85629e6ed5341645be346481744d814, type: 3}
   m_Name: 
@@ -23992,8 +23992,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 241.5, y: 12.6}
-  m_SizeDelta: {x: 145.5105, y: 134.4716}
+  m_AnchoredPosition: {x: 695.8669, y: 30.5436}
+  m_SizeDelta: {x: 367.2445, y: 339.3842}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1977195237
 MonoBehaviour:

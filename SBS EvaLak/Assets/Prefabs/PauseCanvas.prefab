@@ -1995,9 +1995,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1762279312830046961}
+      - m_Target: {fileID: 8763491010331497551}
         m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
-        m_MethodName: PauseClose
+        m_MethodName: PauseOpenClose
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
