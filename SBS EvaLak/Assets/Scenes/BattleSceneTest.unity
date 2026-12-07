@@ -414,7 +414,6 @@ GameObject:
   - component: {fileID: 64593856}
   - component: {fileID: 64593855}
   - component: {fileID: 64593854}
-  - component: {fileID: 64593857}
   m_Layer: 5
   m_Name: CLOSE tutorial
   m_TagString: Untagged
@@ -486,9 +485,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 64593857}
+      - m_Target: {fileID: 333319675}
         m_TargetAssemblyTypeName: CloseYourself, Assembly-CSharp
-        m_MethodName: CloseParent
+        m_MethodName: Close
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -536,19 +535,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 64593852}
   m_CullTransparentMesh: 1
---- !u!114 &64593857
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 64593852}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e882b2fa4403df14dbc4b4c7074191cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CloseYourself
-  yourself: {fileID: 0}
 --- !u!1 &91857285
 GameObject:
   m_ObjectHideFlags: 0
@@ -2019,8 +2005,8 @@ GameObject:
   - component: {fileID: 333319674}
   - component: {fileID: 333319673}
   - component: {fileID: 333319672}
-  - component: {fileID: 333319671}
   - component: {fileID: 333319670}
+  - component: {fileID: 333319675}
   m_Layer: 5
   m_Name: PromptPanel
   m_TagString: BattleTutorial
@@ -2043,19 +2029,6 @@ MonoBehaviour:
   isOpen: 0
   duration: 0.25
   rectTransform: {fileID: 333319674}
---- !u!114 &333319671
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 333319669}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22f571f63ebadd64884f0c5a72190bb5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PromptBridge
-  tutorialManager: {fileID: 0}
 --- !u!114 &333319672
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2116,6 +2089,19 @@ RectTransform:
   m_AnchoredPosition: {x: -47.408936, y: 0.115112305}
   m_SizeDelta: {x: -980.4103, y: -289.92236}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &333319675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333319669}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e882b2fa4403df14dbc4b4c7074191cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CloseYourself
+  yourself: {fileID: 333319669}
 --- !u!1 &352140452
 GameObject:
   m_ObjectHideFlags: 0

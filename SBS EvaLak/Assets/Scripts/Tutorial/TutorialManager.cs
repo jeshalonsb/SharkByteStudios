@@ -109,6 +109,7 @@ public class TutorialManager : MonoBehaviour
         tutorial = false;
         promptTutorial = false;
         promptPanel.SetActive(false);
+        HangarHUD.SetActive(false);
     }
 
     public void CheckTaskList() //check what current tasks are
@@ -135,7 +136,7 @@ public class TutorialManager : MonoBehaviour
             task2Complete = doneTasks[taskNumber];
         }
 
-        if (doneTasks[doneTasks.Count - 1] == true) { FinishTutorial(); } //if final task is done, finish tutorial
+        if (doneTasks[doneTasks.Count - 1] == true && (scene == "HangarLevel")) { FinishTutorial(); } //if final task is done, finish tutorial
     }
 
     public void UpdateTaskListUI() //update task hud
@@ -166,10 +167,10 @@ public class TutorialManager : MonoBehaviour
 
     public void FinishTutorial()
     {
-        tutorial = false;
-        promptTutorial = false;
         FinishPanel.SetActive(true);
         HangarHUD.SetActive(false);
+        //tutorial = false;
+        //promptTutorial = false;
     }
 
     public void SaveTutorialProgress()

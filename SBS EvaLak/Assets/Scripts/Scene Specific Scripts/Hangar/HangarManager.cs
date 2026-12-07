@@ -159,7 +159,7 @@ public class HangarManager : MonoBehaviour
     public IEnumerator LevelSelectCutscene()    //turn player towards level select, fade in planets 
     {
         isStarting = true;
-        if(tutorial) {tutorialManager.LevelSelectEnterCheck(); HideLSText(); }
+        if(tutorial) {tutorialManager.LevelSelectEnterCheck(); HideLSText(true); }
         Transform camTransform = playerCam.transform;
 
         Vector3 startPosition = camTransform.position;
@@ -249,9 +249,8 @@ public class HangarManager : MonoBehaviour
         {
             button.SetActive(false);
         }
-
+        HideLSText(true);
         planetPanel.SetActive(false);
-        if(tutorial) HideLSText();
     }
     #endregion
 
@@ -593,7 +592,8 @@ public class HangarManager : MonoBehaviour
         }
     }
 
-    public bool HideLSText() { hideLSTextCheck = !hideLSTextCheck; return hideLSTextCheck;}
+    public void HideLSText(bool state) { hideLSTextCheck = state; }
+    public bool CameraLSTextCheck() { return hideLSTextCheck;}
     public void enableButton(GameObject button) { button.SetActive(true); }
     public void disableButton(GameObject button) { button.SetActive(false); }
 }

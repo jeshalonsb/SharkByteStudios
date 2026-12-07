@@ -117,7 +117,7 @@ public class CameraControl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(hangarManager != null) {hideLSText = hangarManager.HideLSText();}
+        if(hangarManager != null) {hideLSText = hangarManager.CameraLSTextCheck();}
         swipeX = touchManager.SwipeX();
         swipeY = touchManager.SwipeY();
 

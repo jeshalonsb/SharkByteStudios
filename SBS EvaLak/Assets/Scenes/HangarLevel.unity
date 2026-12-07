@@ -14400,9 +14400,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2069899876}
-        m_TargetAssemblyTypeName: CloseYourself, Assembly-CSharp
-        m_MethodName: Close
+      - m_Target: {fileID: 2069899878}
+        m_TargetAssemblyTypeName: PromptBridge, Assembly-CSharp
+        m_MethodName: NoTutorial
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -25306,8 +25306,8 @@ GameObject:
   - component: {fileID: 2069899872}
   - component: {fileID: 2069899875}
   - component: {fileID: 2069899874}
-  - component: {fileID: 2069899876}
   - component: {fileID: 2069899877}
+  - component: {fileID: 2069899878}
   m_Layer: 5
   m_Name: FinishPanel
   m_TagString: Untagged
@@ -25376,19 +25376,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2069899871}
   m_CullTransparentMesh: 1
---- !u!114 &2069899876
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2069899871}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e882b2fa4403df14dbc4b4c7074191cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CloseYourself
-  yourself: {fileID: 2069899871}
 --- !u!114 &2069899877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25404,6 +25391,19 @@ MonoBehaviour:
   isOpen: 0
   duration: 0.25
   rectTransform: {fileID: 2069899872}
+--- !u!114 &2069899878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2069899871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22f571f63ebadd64884f0c5a72190bb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PromptBridge
+  tutorialManager: {fileID: 0}
 --- !u!4 &2073535353 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2428304742900941662, guid: 09f472600bce09148ace07ee6740e1cb, type: 3}
