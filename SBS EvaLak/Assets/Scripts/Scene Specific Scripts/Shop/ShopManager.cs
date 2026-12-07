@@ -84,6 +84,9 @@ public class ShopManager : MonoBehaviour
     public int duplicatesText;
     [SerializeField] private TextMeshProUGUI dText;
 
+    public TutorialManager tutorialManager;
+    public bool tutorial;
+
     public void Awake()
     {
         audio = GetComponent<AudioSource>();
@@ -147,6 +150,9 @@ public class ShopManager : MonoBehaviour
         {
             GameObject temp = GameObject.Find("DDOL");
             inventory = temp.GetComponent<Inventory>();
+
+            tutorialManager = temp.GetComponent<TutorialManager>();
+            tutorial = tutorialManager.tutorial;
         }
 
         if (touchManager == null) { touchManager = GameObject.Find("TouchManager").GetComponent<TouchManager>(); }
@@ -158,6 +164,8 @@ public class ShopManager : MonoBehaviour
 
         if (GridParentShop == null) { GridParentShop = GameObject.Find("CardLayoutGrid"); }
         if (GridParentScrap == null) { GridParentScrap = GameObject.Find("CardLayoutGrid (1)"); }
+
+        if(tutorial) {tutorialManager.ShopEnterCheck();}
 
         //Set up cards
         UpdateCardUI();

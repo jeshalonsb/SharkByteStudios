@@ -754,6 +754,7 @@ GameObject:
   - component: {fileID: 1252743148}
   - component: {fileID: 1252743149}
   - component: {fileID: 1252743150}
+  - component: {fileID: 1252743151}
   m_Layer: 0
   m_Name: DDOL
   m_TagString: Untagged
@@ -1145,6 +1146,9 @@ MonoBehaviour:
     battleNum: 0
     battleNumRecord: 0
     saveslot: 0
+    tutorial: 1
+    promptTutorial: 1
+    doneTasks: 
   _InventoryData2:
     DeckList: fulldeckList
     actionCards: []
@@ -1163,6 +1167,9 @@ MonoBehaviour:
     battleNum: 0
     battleNumRecord: 0
     saveslot: 0
+    tutorial: 0
+    promptTutorial: 0
+    doneTasks: 
   _InventoryData:
     DeckList: fulldeckList
     actionCards: []
@@ -1197,7 +1204,11 @@ MonoBehaviour:
     battleNum: 0
     battleNumRecord: 0
     saveslot: 0
+    tutorial: 1
+    promptTutorial: 1
+    doneTasks: 
   inventory: {fileID: 1252743144}
+  tutorialManager: {fileID: 1252743151}
   SaveSceneList:
   - HangarLevel
   - DeckBuildScene
@@ -1222,6 +1233,7 @@ MonoBehaviour:
   filePath: 
   saveslot: 0
   inventory: {fileID: 1252743144}
+  tutorialManager: {fileID: 0}
   data:
     DeckList: fulldeckList
     actionCards: []
@@ -1240,6 +1252,51 @@ MonoBehaviour:
     battleNum: 0
     battleNumRecord: 0
     saveslot: 0
+    tutorial: 0
+    promptTutorial: 0
+    doneTasks: 
+--- !u!114 &1252743151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252743143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8127a0712d93c124683f53dd7c42ceb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialManager
+  tutorial: 1
+  promptTutorial: 1
+  endless: 0
+  taskList:
+  - Swipe to Turn
+  - Go to Mech
+  - Go to Deckbuilder
+  - Fill Deck
+  - 'Go to Shop '
+  - Go to Level Select
+  - Win a Level
+  - Upgrade Your Mech
+  currentTask1: 
+  currentTask2: 
+  doneTasks: 0000000000000000
+  taskNumber: 0
+  task1Complete: 0
+  task2Complete: 0
+  scene: 
+  WorldUICanvas: {fileID: 0}
+  promptPanel: {fileID: 0}
+  FinishPanel: {fileID: 0}
+  HangarHUD: {fileID: 0}
+  checkBox1: {fileID: 0}
+  task1: {fileID: 0}
+  checkBox2: {fileID: 0}
+  task2: {fileID: 0}
+  cameraControl: {fileID: 0}
+  inventory: {fileID: 1252743144}
+  saveData: {fileID: 1252743149}
 --- !u!1 &1287399299
 GameObject:
   m_ObjectHideFlags: 0

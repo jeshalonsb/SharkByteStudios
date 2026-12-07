@@ -49,6 +49,9 @@ public class RewardCards : MonoBehaviour
     [SerializeField] private CardGen cardGen;
     [SerializeField] private bool cardInsantiated = false;
 
+    public TutorialManager tutorialManager;
+    public bool tutorial;
+
     void Start()
     {
         Initialize(); //initialize the variables
@@ -101,6 +104,10 @@ public class RewardCards : MonoBehaviour
 
         if(cardGen == null) { cardGen = GameObject.Find("CardGen").GetComponent<CardGen>(); }
         cardInsantiated = false;
+
+        tutorialManager = DDOL.GetComponent<TutorialManager>();
+        tutorial = tutorialManager.tutorial;
+        if(tutorial) {tutorialManager.WinLevelCheck();}
     }
 
     public void PickCard()

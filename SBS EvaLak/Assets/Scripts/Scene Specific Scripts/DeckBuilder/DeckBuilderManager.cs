@@ -69,6 +69,9 @@ public class DeckBuilderManager : MonoBehaviour
     private float dragduration = 1f;
     private float swipeduration = 0.5f;
 
+    public TutorialManager tutorialManager;
+    public bool tutorial;
+
     [SerializeField] private int page = 0; //this is the page number, for the scroll, each time you scroll it increases by CardSlot.Count (12)
 
     public void Awake()
@@ -120,6 +123,8 @@ public class DeckBuilderManager : MonoBehaviour
         {
             GameObject temp = GameObject.Find("DDOL");
             inventory = temp.GetComponent<Inventory>();
+            tutorialManager = temp.GetComponent<TutorialManager>();
+            tutorial = tutorialManager.tutorial;
         }
 
         if(touchManager == null) { touchManager = GameObject.Find("TouchManager").GetComponent<TouchManager>(); }
@@ -145,6 +150,7 @@ public class DeckBuilderManager : MonoBehaviour
         LoadInventorytoUI();
         UpdateCardUI();
 
+        if(tutorial) {UpdateTutorial(1);}
     }
 
     public void UpdateCardData()
@@ -453,6 +459,8 @@ public class DeckBuilderManager : MonoBehaviour
     {
         temp.transform.position = position;
         StartCoroutine(MoveCard(temp, deckArea, duration));
+
+        if(tutorial) {UpdateTutorial(2);}
     }
 
     public IEnumerator MoveCard(GameObject card, GameObject DeckArea, float duration)
@@ -535,6 +543,12 @@ public class DeckBuilderManager : MonoBehaviour
             int allCards = fullDeckList.Count;
             progressTMP.text = $"{unlockedCards}/{allCards}";
         }
+    }
+
+    public void UpdateTutorial(int task)
+    {
+        if(task == 1) { tutorialManager.DeckRoomEnterCheck();}
+        if(task == 2) { tutorialManager.DeckRoomFillDeckCheck();}
     }
 }
 

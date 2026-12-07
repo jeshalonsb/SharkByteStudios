@@ -39,6 +39,18 @@ public class CameraControl : MonoBehaviour
     [SerializeField] private GameObject deckDoorButton;
     [SerializeField] private GameObject shopDoorButton;
 
+    [Header("Tutorial Stuff")]
+    public bool tutorial = false;
+    public bool tutorialSwipeCheck = false;
+    public TutorialManager tutorialManager;
+    [SerializeField] private GameObject mechControls;
+    [SerializeField] private GameObject shopControls;
+    [SerializeField] private GameObject dbControls;
+    [SerializeField] private GameObject levelControls;
+
+    public HangarManager hangarManager;
+    public bool hideLSText = false;
+
     [Header("Detect Scene")]
     [SerializeField] private string sceneName;
     [SerializeField] private Inventory inventory;
@@ -89,12 +101,23 @@ public class CameraControl : MonoBehaviour
             disableButton(levelSelectButton);
             disableButton(deckDoorButton);
             disableButton(shopDoorButton);
+
+            //Tutorial
+            if(mechControls == null) { mechControls = GameObject.Find("MechControl-Info");}
+            if(shopControls == null) { shopControls = GameObject.Find("ShopControl-Info");}
+            if(dbControls == null) { dbControls = GameObject.Find("DBControl-Info");}
+            if(levelControls == null) { levelControls = GameObject.Find("LevelControl-Info");}
+            if(tutorialManager == null) {tutorialManager = GameObject.Find("DDOL").GetComponent<TutorialManager>();}
+            HideTutorial();
+
+            if(hangarManager == null) { hangarManager = GameObject.Find("HangarManager").GetComponent<HangarManager>();}
         }
     }
 
     // Update is called once per frame
     void Update()
     {
+        if(hangarManager != null) {hideLSText = hangarManager.HideLSText();}
         swipeX = touchManager.SwipeX();
         swipeY = touchManager.SwipeY();
 
@@ -130,6 +153,17 @@ public class CameraControl : MonoBehaviour
                 disableButton(mechUpgradeButton);
                 disableButton(deckDoorButton);
                 disableButton(shopDoorButton);
+
+                if(tutorial) 
+                {
+                    if(!hideLSText) {enableButton(levelControls);} 
+                    else {disableButton(levelControls);}
+
+                    disableButton(mechControls); 
+                    disableButton(shopControls); 
+                    disableButton(dbControls);
+                }
+                else {HideTutorial();}
             }
             if (Direction == CameraState.normal) //if facing forward (towards Mech Upgrade)
             {
@@ -137,6 +171,9 @@ public class CameraControl : MonoBehaviour
                 enableButton(mechUpgradeButton);
                 disableButton(deckDoorButton);
                 disableButton(shopDoorButton);
+
+                if(tutorial) {disableButton(levelControls); enableButton(mechControls); disableButton(shopControls); disableButton(dbControls);}
+                else {HideTutorial();}
             }
             if (Direction == CameraState.left) //if facing left (towards Deck Build)
             {
@@ -144,6 +181,9 @@ public class CameraControl : MonoBehaviour
                 disableButton(mechUpgradeButton);
                 enableButton(deckDoorButton);
                 disableButton(shopDoorButton);
+
+                if(tutorial) {disableButton(levelControls); disableButton(mechControls); disableButton(shopControls); enableButton(dbControls);}
+                else {HideTutorial();}
             }
             if (Direction == CameraState.right) //if facing right (towards Shop)
             {
@@ -151,6 +191,9 @@ public class CameraControl : MonoBehaviour
                 disableButton(mechUpgradeButton);
                 disableButton(deckDoorButton);
                 enableButton(shopDoorButton);
+
+                if(tutorial) {disableButton(levelControls); disableButton(mechControls); enableButton(shopControls); disableButton(dbControls);}
+                else {HideTutorial();}
             }
         }
     }
@@ -246,6 +289,8 @@ public class CameraControl : MonoBehaviour
                 StartCoroutine(RotateCamera(defaultRotation.rotation));
             }
         }
+
+        if(tutorial) {TutorialSwipe();}
     }
 
     private IEnumerator RotateCamera(Quaternion targetRotation)
@@ -265,6 +310,7 @@ public class CameraControl : MonoBehaviour
 
         //if it hasnt rotated in time teleport it
         playerCam.transform.rotation = targetRotation;
+        if(tutorial) {tutorialSwipeCheck = true;}
     }
 
     public void CameraStateMachine()
@@ -296,4 +342,22 @@ public class CameraControl : MonoBehaviour
 
     public void enableButton(GameObject button) { button.SetActive(true); }
     public void disableButton(GameObject button) { button.SetActive(false); }
+
+    public void SetTutorial(bool tutorialState)
+    {
+        tutorial = tutorialState;
+    }
+
+    public void HideTutorial() 
+    {
+        disableButton(mechControls);
+        disableButton(dbControls);
+        disableButton(shopControls);
+        disableButton(levelControls);
+    }
+
+    public void TutorialSwipe()
+    {
+        if(tutorialSwipeCheck) {tutorialManager.CameraSwipeCheck();}
+    }
 }

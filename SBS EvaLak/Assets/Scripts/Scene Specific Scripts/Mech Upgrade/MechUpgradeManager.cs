@@ -98,6 +98,10 @@ public class MechUpgradeManager : MonoBehaviour
     [SerializeField] private int LegsCardSlotValue;
     [SerializeField] private bool isMoving = false;
 
+    [Header("Tutorial")]
+    public bool tutorial;
+    public TutorialManager tutorialManager;
+
 
     private void Start()
     {
@@ -577,7 +581,7 @@ public class MechUpgradeManager : MonoBehaviour
     }
     public void Init()
     {
-        if (DDOL == null) { DDOL = GameObject.Find("DDOL"); inventory = DDOL.GetComponent<Inventory>(); }
+        if (DDOL == null) { DDOL = GameObject.Find("DDOL"); inventory = DDOL.GetComponent<Inventory>(); tutorialManager = DDOL.GetComponent<TutorialManager>();}
         if (inventory != null) { mechDeckList = inventory.mechDeckList; fullmechDeckList = inventory.fullmechDeckList; cardEffectList = inventory.cardEffectList; cardEffectValueList = inventory.cardEffectValueList; }
         if (mainCamera == null) { mainCamera = GameObject.Find("Main Camera"); cameraControl = mainCamera.GetComponent<CameraControl>(); }
         if (upHeadButton == null)
@@ -608,6 +612,9 @@ public class MechUpgradeManager : MonoBehaviour
             tempObject = GameObject.Find("EnergyStatIncrease");
             EnergyStatTextIncrease = tempObject.GetComponent<TextMeshProUGUI>();
         }
+
+        if(tutorialManager != null) { tutorial = tutorialManager.tutorial;}
+        if(tutorial) {UpdateTutorial(1);}
     }
 
     public void RemoveSlot()
@@ -679,6 +686,7 @@ public class MechUpgradeManager : MonoBehaviour
 
     public void AnimateCardToSlot(string card, GameObject startbutton, GameObject endbutton)
     {
+        if(tutorial) {UpdateTutorial(2);}
         if (!isMoving)
         {
             Debug.Log("Sending " + card + " from " + startbutton + " to " + endbutton);
@@ -739,5 +747,11 @@ public class MechUpgradeManager : MonoBehaviour
     {
         inventory.mechDeckList = inventory.fullmechDeckList; //unlock all cards
         SceneManager.LoadScene("MechUpgrade"); //reload scene, which saves this change and reloads UI
+    }
+
+    public void UpdateTutorial(int task) 
+    {
+        if(task == 1) { tutorialManager.MechRoomEnterCheck();}
+        if(task == 2) { tutorialManager.MechUseCardCheck();}
     }
 }

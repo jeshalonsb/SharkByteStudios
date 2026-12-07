@@ -11,6 +11,7 @@ public class JsonLoader : MonoBehaviour
     public string filePath;
     public int saveslot;
     public Inventory inventory;
+    public TutorialManager tutorialManager;
 
     public InventoryData data;
 
@@ -72,6 +73,10 @@ public class JsonLoader : MonoBehaviour
             savedata.battleNum = data.battleNum;
             savedata.battleNumRecord = data.battleNumRecord;
             savedata.saveslot = slot;
+
+            savedata.tutorial = data.tutorial;
+            savedata.promptTutorial = data.promptTutorial;
+            savedata.doneTasks = data.doneTasks;
         }
 
         //send to inventory
@@ -102,6 +107,11 @@ public class JsonLoader : MonoBehaviour
         inventory.battleNum = data.battleNum;
         inventory.battleNumRecord = data.battleNumRecord;
         inventory.saveSlot = slot;
+
+        if(tutorialManager == null) { tutorialManager = GameObject.Find("DDOL").GetComponent<TutorialManager>(); }
+        tutorialManager.tutorial = data.tutorial;
+        tutorialManager.promptTutorial = data.promptTutorial;
+        tutorialManager.doneTasks = data.doneTasks;
     }
 
     public void DeleteData(InventoryData data, InventoryData blankdata)
@@ -131,6 +141,11 @@ public class JsonLoader : MonoBehaviour
         inventory.battleNum = 0;
         inventory.battleNumRecord = 0;
         inventory.saveSlot = 0;
+
+        if(tutorialManager == null) { tutorialManager = GameObject.Find("DDOL").GetComponent<TutorialManager>(); }
+        tutorialManager.tutorial = true;
+        tutorialManager.promptTutorial = true;
+        tutorialManager.doneTasks = new List<bool>(new bool[8]);
     }
 
     public InventoryData ResetData(InventoryData data)
@@ -156,6 +171,10 @@ public class JsonLoader : MonoBehaviour
         data.battleNum = 0;
         data.battleNumRecord = 0;
         data.saveslot = 0;
+
+        data.tutorial = true;
+        data.promptTutorial = true;
+        data.doneTasks = new List<bool>(new bool[8]);
 
         return data;
     }

@@ -14,6 +14,7 @@ public class SaveData : MonoBehaviour
     public InventoryData _InventoryData = new InventoryData(); //default data when new game
 
     [SerializeField] private Inventory inventory;
+    [SerializeField] private TutorialManager tutorialManager;
 
     [SerializeField] private List<string> SaveSceneList = new List<string>() { "HangarLevel", "DeckBuildScene", "ShopScene", "MechUpgrade", "BattleSceneTest", "WinScene", "LoseScene" };
     [SerializeField] private string sceneName;
@@ -30,6 +31,7 @@ public class SaveData : MonoBehaviour
     {
         Debug.Log("Save data is currently saving to save slot " + slot);
         if (inventory == null) { inventory = GameObject.Find("DDOL").GetComponent<Inventory>(); }
+        if(tutorialManager == null) { tutorialManager = GameObject.Find("DDOL").GetComponent<TutorialManager>(); }
         if (slot == 1)
         { 
             UpdateData(_InventoryData1);
@@ -70,6 +72,12 @@ public class SaveData : MonoBehaviour
         _InventoryData.battleNum = inventory.battleNum;
         _InventoryData.battleNumRecord = inventory.battleNumRecord;
         _InventoryData.saveslot = inventory.saveSlot;
+
+        if(tutorialManager == null) { tutorialManager = GameObject.Find("DDOL").GetComponent<TutorialManager>(); }
+        _InventoryData.tutorial = tutorialManager.tutorial;
+        _InventoryData.promptTutorial = tutorialManager.promptTutorial;
+        _InventoryData.doneTasks = tutorialManager.doneTasks;
+
     }
 
     public void InitializeData(InventoryData jsonData, int slot) 
@@ -119,4 +127,10 @@ public class InventoryData
     public int battleNum; //save how many battles youve done in row (current) standard/endless
     public int battleNumRecord; //stores longest amount of battles done in row (endless)
     public int saveslot;
+
+    [Header("Tutorial")]
+    public bool tutorial;
+    public bool promptTutorial;
+
+    public List<bool> doneTasks;
 }

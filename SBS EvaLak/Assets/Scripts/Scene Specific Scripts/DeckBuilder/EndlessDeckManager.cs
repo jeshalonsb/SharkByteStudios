@@ -79,6 +79,9 @@ public class EndlessDeckManager : MonoBehaviour
     private float dragduration = 1f;
     private float swipeduration = 0.5f;
 
+    public TutorialManager tutorialManager;
+    public bool tutorial;
+
     [SerializeField] private int page = 0; //this is the page number, for the scroll, each time you scroll it increases by CardSlot.Count (12)
 
     public void Awake()
@@ -117,6 +120,8 @@ public class EndlessDeckManager : MonoBehaviour
         {
             GameObject temp = GameObject.Find("DDOL");
             inventory = temp.GetComponent<Inventory>();
+            tutorialManager = temp.GetComponent<TutorialManager>();
+            tutorial = tutorialManager.tutorial;
         }
 
         if (touchManager == null) { touchManager = GameObject.Find("TouchManager").GetComponent<TouchManager>(); }
@@ -139,6 +144,8 @@ public class EndlessDeckManager : MonoBehaviour
         if (streakInformation == null) { streakInformation = GameObject.Find("StreakInfo"); }
 
         UpdateCardUI();
+
+        if(tutorial) { UpdateTutorial(1); }
 
     }
     public void UpdateCardData() //get info of what is currently saved in inventory
@@ -412,5 +419,12 @@ public class EndlessDeckManager : MonoBehaviour
             Debug.Log("Selected " + deckName);
         }
         AddCardToDeckUI(deckName, myButtonGameObject);
+        if(tutorial) {UpdateTutorial(2);}
+    }
+
+    public void UpdateTutorial(int task)
+    {
+        if(task == 1) { tutorialManager.DeckRoomEnterCheck();}
+        if(task == 2) { tutorialManager.DeckRoomFillDeckCheck();}
     }
 }

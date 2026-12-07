@@ -84,6 +84,11 @@ public class HangarManager : MonoBehaviour
     private TMP_Text shopToPlanets;
     private string shopText = "Shop";
     private string planetsText = "Planets";
+
+    public TutorialManager tutorialManager;
+    public bool tutorial;
+    public bool hideLSTextCheck = false;
+
     public void Awake()
     {
         if (playerCam == null)
@@ -97,6 +102,7 @@ public class HangarManager : MonoBehaviour
         if (planetPanel == null) { planetPanel = GameObject.Find("PLANET BUTTONS"); }
         if (mechUpgradeButton == null) { mechUpgradeButton = GameObject.Find("MECHUPGRADE"); }
         if (shopToPlanets == null) { shopToPlanets = GameObject.Find("ShopText").GetComponent<TMP_Text>(); }
+
         //set inactive at start unless looking at it
         disableButton(deckbuildButton);
         disableButton(shopButton);
@@ -131,8 +137,12 @@ public class HangarManager : MonoBehaviour
         shopRightClosed = shopDoorRight.position;
 
         Inventory inventory = GameObject.Find("DDOL").GetComponent<Inventory>();
+        tutorialManager = GameObject.Find("DDOL").GetComponent<TutorialManager>();
+        tutorial = tutorialManager.tutorial;
+
         if (inventory.endless == true) { endless = true; activePlanets = inventory.activePlanets; shopToPlanets.text = planetsText; }
         else { endless = false; shopToPlanets.text = shopText; }
+
         UpdatePlanetsEndless();
     }
 
@@ -149,7 +159,7 @@ public class HangarManager : MonoBehaviour
     public IEnumerator LevelSelectCutscene()    //turn player towards level select, fade in planets 
     {
         isStarting = true;
-
+        if(tutorial) {tutorialManager.LevelSelectEnterCheck(); HideLSText(); }
         Transform camTransform = playerCam.transform;
 
         Vector3 startPosition = camTransform.position;
@@ -241,6 +251,7 @@ public class HangarManager : MonoBehaviour
         }
 
         planetPanel.SetActive(false);
+        if(tutorial) HideLSText();
     }
     #endregion
 
@@ -582,6 +593,7 @@ public class HangarManager : MonoBehaviour
         }
     }
 
+    public bool HideLSText() { hideLSTextCheck = !hideLSTextCheck; return hideLSTextCheck;}
     public void enableButton(GameObject button) { button.SetActive(true); }
     public void disableButton(GameObject button) { button.SetActive(false); }
 }
