@@ -9,6 +9,7 @@ TagManager:
   - EnemyPrefab
   - Player Mech
   - Enemy Manager
+  - BattleTutorial
   layers:
   - Default
   - TransparentFX

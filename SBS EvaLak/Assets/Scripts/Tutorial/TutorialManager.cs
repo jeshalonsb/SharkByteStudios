@@ -38,11 +38,12 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private CameraControl cameraControl;
     [SerializeField] private Inventory inventory;
     [SerializeField] private SaveData saveData;
+    [SerializeField] private GameObject battleTutorial;
 
     public void InitHangar()
     {
-        if(WorldUICanvas == null) {WorldUICanvas = GameObject.Find("TutorialWorldCanvas");}
-        if(HangarHUD == null) 
+        if (WorldUICanvas == null) { WorldUICanvas = GameObject.Find("TutorialWorldCanvas"); }
+        if (HangarHUD == null)
         {
             GameObject temp = GameObject.Find("TutorialScreenCanvas");
             HangarHUD = temp.transform.GetChild(0).gameObject;
@@ -50,43 +51,49 @@ public class TutorialManager : MonoBehaviour
             FinishPanel = temp.transform.GetChild(2).gameObject;
         }
 
-        if(checkBox1 == null) 
+        if (checkBox1 == null)
         {
             GameObject temp = HangarHUD.transform.GetChild(1).gameObject; //Task1 game object
             checkBox1 = temp.transform.GetChild(0).gameObject; //checkbox (1) game object
             task1 = temp.transform.GetChild(1).gameObject; //checkbox text (1) gameObject
         }
 
-        if(checkBox2 == null) 
+        if (checkBox2 == null)
         {
             GameObject temp = HangarHUD.transform.GetChild(2).gameObject; //Task2 game object
             checkBox2 = temp.transform.GetChild(0).gameObject; //checkbox (2) game object
             task2 = temp.transform.GetChild(1).gameObject; //checkbox text (1) gameObject
         }
 
-        if(inventory == null) { inventory = gameObject.GetComponent<Inventory>(); endless = inventory.endless; }
+        if (inventory == null) { inventory = gameObject.GetComponent<Inventory>(); endless = inventory.endless; }
 
-        if(cameraControl == null)
+        if (cameraControl == null)
         {
             GameObject temp = GameObject.Find("Main Camera");
             cameraControl = temp.GetComponent<CameraControl>();
         }
 
-        if(doneTasks.Count < taskList.Count) {doneTasks = new List<bool>(new bool[taskList.Count]);}
+        if (doneTasks.Count < taskList.Count) { doneTasks = new List<bool>(new bool[taskList.Count]); }
     }
-    
+
     public void OnLevelWasLoaded()
     {
         scene = SceneManager.GetActiveScene().name;
-        if(scene == "HangarLevel") {InitHangar();}
-        if(scene == "HangarLevel" && promptTutorial && tutorial) { promptPanel.SetActive(true); HangarHUD.SetActive(false); }
-        if(scene == "HangarLevel" && !promptTutorial && tutorial) { TriggerTutorial();}
+        if (scene == "HangarLevel") { InitHangar(); }
+        if (scene == "HangarLevel" && promptTutorial && tutorial) { promptPanel.SetActive(true); HangarHUD.SetActive(false); }
+        if (scene == "HangarLevel" && !promptTutorial && tutorial) { TriggerTutorial(); }
+        if (scene == "BattleSceneTest" && tutorial && inventory.battleNum < 1) { InitBattleTutorial(); battleTutorial.SetActive(true); }
+        else if (scene == "BattleSceneTest") { InitBattleTutorial(); battleTutorial.SetActive(false); }
     }
 
+    private void InitBattleTutorial()
+    {
+        if (battleTutorial == null) { battleTutorial = GameObject.FindWithTag("BattleTutorial"); }
+    }
     public void Update()
     {
-        if(scene == "HangarLevel" && !promptTutorial && tutorial) { HangarHUD.SetActive(true); CheckTaskList(); UpdateTaskListUI(); }
-        if(scene == "HangarLevel" && !promptTutorial && !tutorial) { tutorial = false; promptTutorial = false; FinishPanel.SetActive(false); promptPanel.SetActive(false); HangarHUD.SetActive(false); }
+        if (scene == "HangarLevel" && !promptTutorial && tutorial) { HangarHUD.SetActive(true); CheckTaskList(); UpdateTaskListUI(); }
+        if (scene == "HangarLevel" && !promptTutorial && !tutorial) { tutorial = false; promptTutorial = false; FinishPanel.SetActive(false); promptPanel.SetActive(false); HangarHUD.SetActive(false); }
     }
 
     public void TriggerTutorial()
@@ -108,10 +115,10 @@ public class TutorialManager : MonoBehaviour
     {
         for (int i = 0; i < doneTasks.Count; i++)
         {
-            if(doneTasks[i] == false) { taskNumber = i; break;} //if task is not complete, set it to current task and break
+            if (doneTasks[i] == false) { taskNumber = i; break; } //if task is not complete, set it to current task and break
         }
 
-        if(taskNumber % 2 == 0 && taskNumber == 0) //if even, or first element
+        if (taskNumber % 2 == 0 && taskNumber == 0) //if even, or first element
         {
             currentTask1 = taskList[taskNumber];
             task1Complete = doneTasks[taskNumber];
@@ -128,7 +135,7 @@ public class TutorialManager : MonoBehaviour
             task2Complete = doneTasks[taskNumber];
         }
 
-        if(doneTasks[doneTasks.Count - 1] == true) { FinishTutorial(); } //if final task is done, finish tutorial
+        if (doneTasks[doneTasks.Count - 1] == true) { FinishTutorial(); } //if final task is done, finish tutorial
     }
 
     public void UpdateTaskListUI() //update task hud
@@ -137,25 +144,25 @@ public class TutorialManager : MonoBehaviour
         TextMeshProUGUI tmp = task1.GetComponent<TextMeshProUGUI>();
         tmp.text = currentTask1;
         tmp = checkBox1.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>();
-        if(task1Complete) {tmp.text = "X";}
-        else {tmp.text = " ";}
+        if (task1Complete) { tmp.text = "X"; }
+        else { tmp.text = " "; }
 
         //task 2
         tmp = task2.GetComponent<TextMeshProUGUI>();
         tmp.text = currentTask2;
         tmp = checkBox2.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>();
-        if(task2Complete) {tmp.text = "X";}
-        else {tmp.text = " ";}
+        if (task2Complete) { tmp.text = "X"; }
+        else { tmp.text = " "; }
     }
 
-    public void CameraSwipeCheck() { doneTasks[0] = true; SaveTutorialProgress();}
-    public void MechRoomEnterCheck() { doneTasks[1] = true; SaveTutorialProgress();}
-    public void DeckRoomEnterCheck() { doneTasks[2] = true; SaveTutorialProgress();}
-    public void DeckRoomFillDeckCheck() { doneTasks[3] = true; SaveTutorialProgress();}
-    public void ShopEnterCheck() { doneTasks[4] = true; SaveTutorialProgress();}
-    public void LevelSelectEnterCheck() { doneTasks[5] = true; SaveTutorialProgress();}
-    public void WinLevelCheck() { doneTasks[6] = true; SaveTutorialProgress();}
-    public void MechUseCardCheck() {doneTasks[7] = true; SaveTutorialProgress();}
+    public void CameraSwipeCheck() { doneTasks[0] = true; SaveTutorialProgress(); }
+    public void MechRoomEnterCheck() { doneTasks[1] = true; SaveTutorialProgress(); }
+    public void DeckRoomEnterCheck() { doneTasks[2] = true; SaveTutorialProgress(); }
+    public void DeckRoomFillDeckCheck() { doneTasks[3] = true; SaveTutorialProgress(); }
+    public void ShopEnterCheck() { doneTasks[4] = true; SaveTutorialProgress(); }
+    public void LevelSelectEnterCheck() { doneTasks[5] = true; SaveTutorialProgress(); }
+    public void WinLevelCheck() { doneTasks[6] = true; SaveTutorialProgress(); }
+    public void MechUseCardCheck() { doneTasks[7] = true; SaveTutorialProgress(); }
 
     public void FinishTutorial()
     {
@@ -165,7 +172,7 @@ public class TutorialManager : MonoBehaviour
         HangarHUD.SetActive(false);
     }
 
-    public void SaveTutorialProgress() 
+    public void SaveTutorialProgress()
     {
         int slot = inventory.saveSlot;
         saveData.SaveIntoJson(slot);

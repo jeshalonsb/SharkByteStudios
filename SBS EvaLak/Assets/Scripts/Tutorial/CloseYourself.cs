@@ -6,11 +6,16 @@ public class CloseYourself : MonoBehaviour
 
     private void Awake()
     {
-        if(yourself == null) {yourself = gameObject; }
+        if (yourself == null) { yourself = gameObject; }
     }
 
     public void Close()
     {
         yourself.SetActive(false);
+    }
+
+    public void CloseParent()
+    {
+        yourself.transform.parent.gameObject.SetActive(false);
     }
 }
